@@ -1,5 +1,3 @@
-## Harbor CLI Reference
-
 ### `harbor ln`
 
 Creates a symlink to the `harbor.sh` script in the `~/bin` directory. This allows you to run the script from any directory.
