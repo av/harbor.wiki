@@ -118,6 +118,27 @@ harbor open hollama
 
 ---
 
+### [BionicGPT](https://github.com/bionic-gpt/bionic-gpt)
+
+> Handle: `bionicgpt`
+> URL: [http://localhost:33901](http://localhost:33901)
+
+![BionicGPT UI screenshot](./bionicgpt.png)
+
+#### Starting
+
+```bash
+# Will start bionicgpt alongside
+# the default webui
+harbor up bionicgpt
+```
+
+Harbor can't configure BionicGPT ahead of time as connectivity configuration is stored in Postgres and can be adjusted via the UI after service starts.
+
+BionicGPT supports `ollama` and Open-AI compatible backends out of the box.
+
+---
+
 # Backends
 
 This section covers services that provide the LLM inference capabilities.
