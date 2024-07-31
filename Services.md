@@ -198,6 +198,10 @@ You can find more detailed documentation about `openedai-speech` configuration i
 > Handle: `litellm`
 > URL: [http://localhost:33841/](http://localhost:33841/)
 
+<h1 align="center">
+        🚅 LiteLLM
+</h1>
+
 LLM API Proxy/Gateway.
 
 LiteLLM is very useful for setups where the target LLM backend is either:
