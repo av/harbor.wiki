@@ -1,4 +1,4 @@
-## Frontends
+# Frontends
 
 This section covers services that can provide you with an interface for interacting with the language models.
 
@@ -54,7 +54,7 @@ harbor open hollama
 
 ---
 
-## Backends
+# Backends
 
 This section covers services that provide the LLM inference capabilities.
 
@@ -297,7 +297,7 @@ WIP
 
 ---
 
-## Satellite services
+# Satellite services
 
 Additional services that can be integrated with various Frontends and Backends to enable more features.
 
