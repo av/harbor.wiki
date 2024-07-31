@@ -1,3 +1,7 @@
+## Frontends
+
+This section covers services that can provide you with an interface for interacting with the language models.
+
 ### [Open WebUI](https://docs.openwebui.com/)
 
 > Handle: `webui`
@@ -29,6 +33,30 @@ You can configure Open WebUI in three ways:
 
 
 ---
+
+### [hollama](https://github.com/fmaclen/hollama)
+
+> Handle: `hollama`
+> URL: [http://localhost:33871](http://localhost:33871)
+
+![Hollama UI screenshot](https://raw.githubusercontent.com/fmaclen/hollama/main/tests/docs.test.ts-snapshots/session.png)
+
+A minimal web-UI for talking to Ollama servers.
+Run with `harbor up hollama`. Unfortunately, there's no way to pre-configure Ollama URL, so has to be done manually.
+
+```bash
+# Grab the URL
+harbor url ollama
+# First visit should land you right on
+# the settings page to set the copied URL
+harbor open hollama
+```
+
+---
+
+## Backends
+
+This section covers services that provide the LLM inference capabilities.
 
 ### [Ollama](https://ollama.com/)
 
@@ -144,23 +172,6 @@ harbor exec llamacpp ./scripts/llama-bench --help
 
 ---
 
-### [SearXNG](https://github.com/searxng/searxng)
-
-> Handle: `searxng`
-> URL: [http://localhost:33811/](http://localhost:33811/)
-
-![SearXNG Logo](https://raw.githubusercontent.com/searxng/searxng/master/src/brand/searxng.svg)
-
-A free internet metasearch engine which aggregates results from various search services and databases.
-
-Spin up with `harbor up searxng`. Once running, Open WebUI will automatically connect to the SearXNG instance for Web RAG feature.
-
-#### Configuration
-
-Can be configured via the files in the `searxng` folder. [Configuration reference](https://docs.searxng.org/user/configured_engines.html).
-
----
-
 ### [openedai-speech](https://github.com/matatonic/openedai-speech)
 
 > Handle: `tts`
@@ -190,69 +201,6 @@ Download more voices from the official Piper repo [here](https://github.com/rhas
 [xtts_v2](https://github.com/idiap/coqui-ai-TTS) provides you with a voice cloning feature. It can deliver very pleasant and natural sounding voices with appropriate samples. See the [official repo guide](https://github.com/matatonic/openedai-speech?tab=readme-ov-file#coqui-xtts-v2) on how to set up the voice cloning.
 
 You can find more detailed documentation about `openedai-speech` configuration in the [official repository](https://github.com/matatonic/openedai-speech?tab=readme-ov-file#openedai-speech).
-
----
-
-### [🚅 LiteLLM](https://docs.litellm.ai/docs/)
-
-> Handle: `litellm`
-> URL: [http://localhost:33841/](http://localhost:33841/)
-
-LLM API Proxy/Gateway.
-
-LiteLLM is very useful for setups where the target LLM backend is either:
-- Not supported by Harbor directly
-- Doesn't have an OpenAI-compatible API that can be plugged into Open WebUI directly (for example, `text-generation-inference`)
-
-`litellm` is also a way to use API-based LLM providers with Harbor.
-
-#### Starting
-
-```bash
-harbor up litellm
-```
-
-You'll likely want to start it with at least one of the compatible LLM backends, or pointing to an external API ahead of time, see below.
-
-Harbor's LiteLLM service is configured with a DB and an API key, so that you can access LiteLLM UI. The UI is available on the `/ui` endpoint of the service.
-
-```bash
-# Open LiteLLM API docs
-harbor open litellm
-# Open LiteLLM UI directly
-harbor litellm ui
-```
-
-You can login with the default credentials: `admin` / `admin`. To adjust either modify the `.env` file or use the `harbor` CLI:
-```bash
-# Set the new credentials
-harbor litellm username paole
-harbor litellm password $(tr -dc 'A-Za-z0-9!?%=' < /dev/urandom | head -c 10)
-```
-
-#### Configuration
-
-Harbor runs LiteLLM in the [proxy mode](https://docs.litellm.ai/docs/proxy/configs). In order to configure it, you'll need to edit [./litellm/config.yaml](./litellm/config.yaml) file according to the documentation.
-
-For example:
-
-```yaml
-model_list:
-  # What LiteLLM client will see
-  - model_name: sllama
-    litellm_params:
-      # What LiteLLM will send to downstream API
-      model: huggingface/repo/model
-      # This can be pointed to one of the compatible Harbor
-      # backends or to the external API compatible with the LiteLLM
-      api_base: http://tgi:80
-  - model_name: llamaster
-    litellm_params:
-      model: bedrock/meta.llama3-1-405b-instruct-v1:0
-      aws_region_name: us-west-2
-```
-
-Please see [official LiteLLM documentation](https://docs.litellm.ai/docs/) for plenty of additional examples.
 
 ---
 
@@ -349,23 +297,87 @@ WIP
 
 ---
 
-### [hollama](https://github.com/fmaclen/hollama)
+## Satellite services
 
-> Handle: `hollama`
-> URL: [http://localhost:33871](http://localhost:33871)
+Additional services that can be integrated with various Frontends and Backends to enable more features.
 
-![Hollama UI screenshot](https://raw.githubusercontent.com/fmaclen/hollama/main/tests/docs.test.ts-snapshots/session.png)
+### [SearXNG](https://github.com/searxng/searxng)
 
-A minimal web-UI for talking to Ollama servers.
-Run with `harbor up hollama`. Unfortunately, there's no way to pre-configure Ollama URL, so has to be done manually.
+> Handle: `searxng`
+> URL: [http://localhost:33811/](http://localhost:33811/)
+
+![SearXNG Logo](https://raw.githubusercontent.com/searxng/searxng/master/src/brand/searxng.svg)
+
+A free internet metasearch engine which aggregates results from various search services and databases.
+
+Spin up with `harbor up searxng`. Once running, Open WebUI will automatically connect to the SearXNG instance for Web RAG feature.
+
+#### Configuration
+
+Can be configured via the files in the `searxng` folder. [Configuration reference](https://docs.searxng.org/user/configured_engines.html).
+
+---
+
+### [🚅 LiteLLM](https://docs.litellm.ai/docs/)
+
+> Handle: `litellm`
+> URL: [http://localhost:33841/](http://localhost:33841/)
+
+LLM API Proxy/Gateway.
+
+LiteLLM is very useful for setups where the target LLM backend is either:
+- Not supported by Harbor directly
+- Doesn't have an OpenAI-compatible API that can be plugged into Open WebUI directly (for example, `text-generation-inference`)
+
+`litellm` is also a way to use API-based LLM providers with Harbor.
+
+#### Starting
 
 ```bash
-# Grab the URL
-harbor url ollama
-# First visit should land you right on
-# the settings page to set the copied URL
-harbor open hollama
+harbor up litellm
 ```
+
+You'll likely want to start it with at least one of the compatible LLM backends, or pointing to an external API ahead of time, see below.
+
+Harbor's LiteLLM service is configured with a DB and an API key, so that you can access LiteLLM UI. The UI is available on the `/ui` endpoint of the service.
+
+```bash
+# Open LiteLLM API docs
+harbor open litellm
+# Open LiteLLM UI directly
+harbor litellm ui
+```
+
+You can login with the default credentials: `admin` / `admin`. To adjust either modify the `.env` file or use the `harbor` CLI:
+```bash
+# Set the new credentials
+harbor litellm username paole
+harbor litellm password $(tr -dc 'A-Za-z0-9!?%=' < /dev/urandom | head -c 10)
+```
+
+#### Configuration
+
+Harbor runs LiteLLM in the [proxy mode](https://docs.litellm.ai/docs/proxy/configs). In order to configure it, you'll need to edit [./litellm/config.yaml](./litellm/config.yaml) file according to the documentation.
+
+For example:
+
+```yaml
+model_list:
+  # What LiteLLM client will see
+  - model_name: sllama
+    litellm_params:
+      # What LiteLLM will send to downstream API
+      model: huggingface/repo/model
+      # This can be pointed to one of the compatible Harbor
+      # backends or to the external API compatible with the LiteLLM
+      api_base: http://tgi:80
+  - model_name: llamaster
+    litellm_params:
+      model: bedrock/meta.llama3-1-405b-instruct-v1:0
+      aws_region_name: us-west-2
+```
+
+Please see [official LiteLLM documentation](https://docs.litellm.ai/docs/) for plenty of additional examples.
 
 ---
 
@@ -394,5 +406,3 @@ Grab the values from the opened modal and pass them back to the Harbor:
 harbor config set langfuse.secret_key '<secret key>'
 harbor config set langfuse.public_key '<public key>'
 ```
-
----
