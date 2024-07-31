@@ -354,6 +354,8 @@ WIP
 > Handle: `hollama`
 > URL: [http://localhost:33871](http://localhost:33871)
 
+![Hollama UI screenshot](https://raw.githubusercontent.com/fmaclen/hollama/main/tests/docs.test.ts-snapshots/session.png)
+
 A minimal web-UI for talking to Ollama servers.
 Run with `harbor up hollama`. Unfortunately, there's no way to pre-configure Ollama URL, so has to be done manually.
 
