@@ -4,7 +4,7 @@ Welcome to the harbor wiki!
   Read more about Harbor CLI commands and options.
 - [Harbor Services](https://github.com/av/harbor/wiki/Services)<br/>
   Read about supported services and the ways to configure them.
-- [Harbor Compose Setup](https://github.com/av/harbor/wiki/Services)<br/>
+- [Harbor Compose Setup](https://github.com/av/harbor/wiki/Harbor-Compose-Setup)<br/>
   Read about the way Harbor uses Docker Compose to manage services.
 
 Also see the [main Readme](https://github.com/av/harbor/blob/main/README.md) for some additional information.
