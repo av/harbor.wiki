@@ -149,6 +149,8 @@ harbor exec llamacpp ./scripts/llama-bench --help
 > Handle: `searxng`
 > URL: [http://localhost:33811/](http://localhost:33811/)
 
+![SearXNG Logo](https://raw.githubusercontent.com/searxng/searxng/master/src/brand/searxng.svg)
+
 A free internet metasearch engine which aggregates results from various search services and databases.
 
 Spin up with `harbor up searxng`. Once running, Open WebUI will automatically connect to the SearXNG instance for Web RAG feature.
