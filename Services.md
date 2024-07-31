@@ -1,0 +1,336 @@
+#### Overview
+
+| Service | Handle / Default Local URL | Description |
+| --- | --- | --- |
+| [Open WebUI](https://docs.openwebui.com/) | `webui` / [http://localhost:33801](http://localhost:33801) | Extensible, self-hosted interface for AI that adapts to your workflow. |
+| [Ollama](https://ollama.com/) | `ollama` / [http://localhost:33821](http://localhost:33821) |  Ergonomic wrapper around llama.cpp with plenty of QoL features |
+| [llama.cpp](https://github.com/ggerganov/llama.cpp) | `llamacpp` / [http://localhost:33831](http://localhost:33831) | LLM inference in C/C++ |
+| [SearXNG](https://github.com/searxng/searxng) | `searxng` / [http://localhost:33811/](http://localhost:33811/) | A free internet metasearch engine which aggregates results from various search services and databases. |
+| [openedai-speech](https://github.com/matatonic/openedai-speech) | `tts` / [http://localhost:33861/](http://localhost:33861/)  | An OpenAI API compatible text to speech server |
+| [litellm](https://docs.litellm.ai/docs/) | `litellm` / [http://localhost:33841/](http://localhost:33841/) | LLM API Proxy/Gateway |
+| [text-generation-inference](https://github.com/huggingface/text-generation-inference) | `tgi` / [http://localhost:33851/](http://localhost:33851/) | A Rust, Python and gRPC server for inference from HuggingFace |
+| [lmdeploy](https://lmdeploy.readthedocs.io/en/latest/get_started.html) | `lmdeploy` | A toolkit for deploying, and serving LLMs. |
+| [hollama](https://github.com/fmaclen/hollama) | `hollama` [http://localhost:33871](http://localhost:33871) | A minimal web-UI for talking to Ollama servers. |
+
+---
+
+### [Open WebUI](https://docs.openwebui.com/)
+Extensible, self-hosted interface for AI that adapts to your workflow. Open WebUI provides plenty of features and QoL goodies for working with LLMs. Notably:
+- Model management - create model instances with pre-configured settings, chat with multiple models at once
+- Prompt library
+- Persistent chat history
+- Document RAG
+
+You can configure Open WebUI in three ways:
+- Via WebUI itself: changes are saved in the `webui/config.json` file
+- Via the `webui/config.json` file: changes are applied after restarting the Harbor
+- Via [environment variables](https://docs.openwebui.com/getting-started/env-configuration/): changes are applied after restarting the Harbor
+
+
+---
+
+### [Ollama](https://ollama.com/)
+Ergonomic wrapper around llama.cpp with plenty of QoL features.
+
+Ollama is connected directly to the Open WebUI as the main LLM backend.
+
+#### Models
+
+You can manage Ollama models right from the [Open WebUI Admin Settings](http://localhost:33801/admin/settings/). The models are stored in the global ollama cache on your local machine.
+
+Alternatively, you can use `ollama` CLI itself.
+
+```bash
+# Show the list of available models
+harbor ollama list
+
+# Pull a new model
+harbor ollama pull phi3
+```
+
+More generally, you can use a full `ollama` CLI, when the corresponding service is running.
+
+```bash
+# Ollama service should be running to access the cli
+harbor ollama --help
+# See the envrionment variables
+# supported by ollama service
+harbor ollama serve --help
+
+# Access Ollama CLI commands
+harbor ollama version
+```
+
+#### Configuration
+
+You can specify Ollama's environment variables (run `harbor ollama serve --help` for reference) in the `.env` and `docker-compose.ollama.yml` files.
+
+#### API
+
+Retreive the endpoint for `ollama` service with:
+```bash
+harbor url ollama
+```
+
+Additionally, you can find a small [HTTP playbook](./http-catalog/ollama.http) in the [http-catalog](./http-catalog) folder.
+
+---
+
+### [llama.cpp](https://github.com/ggerganov/llama.cpp)
+LLM inference in C/C++. Allows to bypass Ollama release cycle when needed - to get access to the latest models or features.
+
+#### Models
+
+You can find GGUF models to run on Huggingface [here](https://huggingface.co/models?sort=trending&search=gguf). After you find a model you want to run, grab the URL from the browser address bar and pass it to the `harbor config`
+
+```bash
+# Set the model to run
+# Config accepts a full URL (from Browser address bar)
+harbor llamacpp model https://huggingface.co/user/repo/file.gguf
+
+# Alternatively, use `config` command directly
+harbor config set llamacpp.model https://huggingface.co/user/repo/file.gguf
+```
+
+> [!NOTE]
+> Please, note that this procedure doesn't download the model. If model is not found in the cache, it will be downloaded on the next start of `llamacpp` service.
+
+Downloaded models are stored in the global `llama.cpp` cache on your local machine (same as native version uses). The server can only run one model at a time and must be restarted to switch models.
+
+#### Configuration
+
+You can provide additional arguments to the `llama.cpp` CLI via the `LLAMACPP_EXTRA_ARGS`. It can be set either with Harbor CLI or in the `.env` file.
+
+```bash
+# Set the extra arguments
+harbor llamacpp args '--max-tokens 1024 -ngl 100'
+
+# Edit the .env file
+HARBOR_LLAMACPP_EXTRA_ARGS="--max-tokens 1024 -ngl 100"
+```
+
+#### `llama.cpp` CLIs and scripts
+
+`llama.cpp` comes with a lot of helper tools/CLIs, which all can be accessed via the `harbor exec llamacpp` command (once the service is running).
+
+```bash
+# Show the list of available llama.cpp CLIs
+harbor exec llamacpp ls
+
+# See the help for one of the CLIs
+harbor exec llamacpp ./scripts/llama-bench --help
+```
+
+---
+
+### [SearXNG](https://github.com/searxng/searxng)
+
+A free internet metasearch engine which aggregates results from various search services and databases.
+
+Spin up with `harbor up searxng`. Once running, Open WebUI will automatically connect to the SearXNG instance for Web RAG feature.
+
+#### Configuration
+
+Can be configured via the files in the `searxng` folder. [Configuration reference](https://docs.searxng.org/user/configured_engines.html).
+
+---
+
+### [openedai-speech](https://github.com/matatonic/openedai-speech)
+
+An OpenAI API compatible text to speech server.
+
+```bash
+# Sping up Harbor with the TTS instance
+harbor up tts
+```
+
+Upon the first start, service will initialise its cache and download the necessary models. You can find both in the `tts` folder in the Harbor workspace.
+
+#### Configuration
+
+`openedai-speech` runs two types of models out of the box - `tts-1` (via [piper tts](https://github.com/rhasspy/piper), very fast, runs on cpu) and `tts-1-hd` (via [xtts_v2](https://github.com/idiap/coqui-ai-TTS)  with voice cloning, fast but requires around ~4Gb of VRAM).
+
+##### tts-1
+
+You can map your [Piper voices](https://rhasspy.github.io/piper-samples/) via the [./tts/config/voice_to_speaker.yaml](./tts/config/voice_to_speaker.yaml) file.
+
+Download more voices from the official Piper repo [here](https://github.com/rhasspy/piper/blob/master/VOICES.md).
+
+##### tts-1-hd
+
+[xtts_v2](https://github.com/idiap/coqui-ai-TTS) provides you with a voice cloning feature. It can deliver very pleasant and natural sounding voices with appropriate samples. See the [official repo guide](https://github.com/matatonic/openedai-speech?tab=readme-ov-file#coqui-xtts-v2) on how to set up the voice cloning.
+
+You can find more detailed documentation about `openedai-speech` configuration in the [official repository](https://github.com/matatonic/openedai-speech?tab=readme-ov-file#openedai-speech).
+
+---
+
+### [litellm](https://docs.litellm.ai/docs/)
+LLM API Proxy/Gateway.
+
+LiteLLM is very useful for setups where the target LLM backend is either:
+- Not supported by Harbor directly
+- Doesn't have an OpenAI-compatible API that can be plugged into Open WebUI directly (for example, `text-generation-inference`)
+
+`litellm` is also a way to use API-based LLM providers with Harbor.
+
+#### Starting
+
+```bash
+harbor up litellm
+```
+
+You'll likely want to start it with at least one of the compatible LLM backends, or pointing to an external API ahead of time, see below.
+
+Harbor's LiteLLM service is configured with a DB and an API key, so that you can access LiteLLM UI. The UI is available on the `/ui` endpoint of the service.
+
+```bash
+# Open LiteLLM API docs
+harbor open litellm
+# Open LiteLLM UI directly
+harbor litellm ui
+```
+
+You can login with the default credentials: `admin` / `admin`. To adjust either modify the `.env` file or use the `harbor` CLI:
+```bash
+# Set the new credentials
+harbor litellm username paole
+harbor litellm password $(tr -dc 'A-Za-z0-9!?%=' < /dev/urandom | head -c 10)
+```
+
+#### Configuration
+
+Harbor runs LiteLLM in the [proxy mode](https://docs.litellm.ai/docs/proxy/configs). In order to configure it, you'll need to edit [./litellm/config.yaml](./litellm/config.yaml) file according to the documentation.
+
+For example:
+
+```yaml
+model_list:
+  # What LiteLLM client will see
+  - model_name: sllama
+    litellm_params:
+      # What LiteLLM will send to downstream API
+      model: huggingface/repo/model
+      # This can be pointed to one of the compatible Harbor
+      # backends or to the external API compatible with the LiteLLM
+      api_base: http://tgi:80
+  - model_name: llamaster
+    litellm_params:
+      model: bedrock/meta.llama3-1-405b-instruct-v1:0
+      aws_region_name: us-west-2
+```
+
+Please see [official LiteLLM documentation](https://docs.litellm.ai/docs/) for plenty of additional examples.
+
+---
+
+### [text-generation-inference](https://github.com/huggingface/text-generation-inference)
+
+A Rust, Python and gRPC server for inference from HuggingFace.
+
+TGI's API is not fully compatible with Open Webui, so you also need to use `litellm` if you need to connect them together.
+
+```bash
+# Harbor's litellm is pointing to the tgi
+# by default as well
+harbor up tgi litellm
+
+# You should now see a new "tgi" model in the Open WebUI
+```
+
+#### Models
+
+TGI downloads the models on its own when the service is started. Harbor's instance of the `tgi` will use your global Huggingface cache. TGI supports [multiple quantisation types](https://huggingface.co/docs/text-generation-inference/en/basic_tutorials/launcher#quantize) and one must be specified alongside the model name.
+
+- [Supported model architectures](https://huggingface.co/docs/text-generation-inference/en/supported_models)
+- [Quantisation types with links to HF search](https://huggingface.co/docs/text-generation-inference/en/basic_tutorials/launcher#quantize)
+
+When you located the model you're interested to run, Harbor can be configured as following:
+
+```bash
+# Specify the repository to run
+harbor tgi model repo/model
+# Also, specify the type of quant TGI should use
+harbor tgi quant awq
+
+# [Optional] some repos store specific version in a revision rather than all together, it can be specified as well
+harbor tgi revision 4.0bpw
+
+# [Optional] configure any additional arguments
+# that might be needed for a specific model
+harbor tgi args '--rope-factor 4.0'
+
+# Alternatively, you can provide a full
+# set of args for the TGI CLI in one go
+harbor config set tgi.model.specifier '--model-id repo/model --quantize awq --revision 3_5'
+```
+
+TGI will serve one model at a time and must be restarted to switch models.
+
+#### Configuration
+
+In addition to specifying the model, you can provide extra environment variables in the `.env` file or extra arguments to pass to the TGI CLI as defined in the [TGI Cli Options](https://huggingface.co/docs/text-generation-inference/en/basic_tutorials/launcher#quantize)
+
+```bash
+# .env
+ROPE_SCALING=linear
+
+# CLI
+harbor tgi args '--rope-factor 4.0'
+```
+
+### CLI tools
+
+When `tgi` service is running, you can access embedded tools via `exec`:
+
+```bash
+harbor exec tgi text-generation-server --help
+```
+
+---
+
+### [lmdeploy](https://lmdeploy.readthedocs.io/en/latest/get_started.html)
+
+A toolkit for deploying, and serving LLMs.
+
+---
+
+### [hollama](https://github.com/fmaclen/hollama)
+
+A minimal web-UI for talking to Ollama servers.
+Run with `harbor up hollama`. Unfortunately, there's no way to pre-configure Ollama URL, so has to be done manually.
+
+```bash
+# Grab the URL
+harbor url ollama
+# First visit should land you right on
+# the settings page to set the copied URL
+harbor open hollama
+```
+
+---
+
+### [langfuse](https://github.com/langfuse/langfuse)
+
+🪢 Open source LLM engineering platform.
+
+Spin up with:
+```bash
+harbor up langfuse
+```
+
+The value is in connecting Langfuse to the other services with OpenAI-compatible APIs, such as `litellm`. In order to do that - you should setup public/secret keys (unforrunately no way to pre-configure on Harbor's end).
+
+When langfuse is running, open its UI with:
+```bash
+harbor open langfuse
+```
+You'll land on the Project's dashboard - open the "Settings" and create new API keys.
+
+Grab the values from the opened modal and pass them back to the Harbor:
+
+```bash
+harbor config set langfuse.secret_key '<secret key>'
+harbor config set langfuse.public_key '<public key>'
+```
+
+---
