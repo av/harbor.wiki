@@ -261,6 +261,18 @@ Please see [official LiteLLM documentation](https://docs.litellm.ai/docs/) for p
 > Handle: `tgi`
 > URL: [http://localhost:33851/](http://localhost:33851/)
 
+<a href="https://www.youtube.com/watch?v=jlMAX2Oaht0">
+  <img width=560 width=315 alt="Making TGI deployment optimal" src="https://huggingface.co/datasets/Narsil/tgi_assets/resolve/main/thumbnail.png">
+</a>
+
+<a href="https://github.com/huggingface/text-generation-inference">
+  <img alt="GitHub Repo stars" src="https://img.shields.io/github/stars/huggingface/text-generation-inference?style=social">
+</a>
+<a href="https://huggingface.github.io/text-generation-inference">
+  <img alt="Swagger API documentation" src="https://img.shields.io/badge/API-Swagger-informational">
+</a>
+
+
 A Rust, Python and gRPC server for inference from HuggingFace.
 
 TGI's API is not fully compatible with Open Webui, so you also need to use `litellm` if you need to connect them together.
