@@ -1,23 +1,7 @@
-#### Overview
-
-| Service | Handle / Default Local URL | Description |
-| --- | --- | --- |
-| [Open WebUI](https://docs.openwebui.com/) | `webui` / [http://localhost:33801](http://localhost:33801) | Extensible, self-hosted interface for AI that adapts to your workflow. |
-| [Ollama](https://ollama.com/) | `ollama` / [http://localhost:33821](http://localhost:33821) |  Ergonomic wrapper around llama.cpp with plenty of QoL features |
-| [llama.cpp](https://github.com/ggerganov/llama.cpp) | `llamacpp` / [http://localhost:33831](http://localhost:33831) | LLM inference in C/C++ |
-| [SearXNG](https://github.com/searxng/searxng) | `searxng` / [http://localhost:33811/](http://localhost:33811/) | A free internet metasearch engine which aggregates results from various search services and databases. |
-| [openedai-speech](https://github.com/matatonic/openedai-speech) | `tts` / [http://localhost:33861/](http://localhost:33861/)  | An OpenAI API compatible text to speech server |
-| [litellm](https://docs.litellm.ai/docs/) | `litellm` / [http://localhost:33841/](http://localhost:33841/) | LLM API Proxy/Gateway |
-| [text-generation-inference](https://github.com/huggingface/text-generation-inference) | `tgi` / [http://localhost:33851/](http://localhost:33851/) | A Rust, Python and gRPC server for inference from HuggingFace |
-| [lmdeploy](https://lmdeploy.readthedocs.io/en/latest/get_started.html) | `lmdeploy` | A toolkit for deploying, and serving LLMs. |
-| [hollama](https://github.com/fmaclen/hollama) | `hollama` [http://localhost:33871](http://localhost:33871) | A minimal web-UI for talking to Ollama servers. |
-
----
-
 ### [Open WebUI](https://docs.openwebui.com/)
 
 > Handle: `webui`
-> Default URL: [http://localhost:33801](http://localhost:33801)
+> URL: [http://localhost:33801](http://localhost:33801)
 
 Extensible, self-hosted interface for AI that adapts to your workflow. Open WebUI provides plenty of features and QoL goodies for working with LLMs. Notably:
 - Model management - create model instances with pre-configured settings, chat with multiple models at once
@@ -34,6 +18,9 @@ You can configure Open WebUI in three ways:
 ---
 
 ### [Ollama](https://ollama.com/)
+> Handle: `ollama`
+> URL: [http://localhost:33821](http://localhost:33821)
+
 Ergonomic wrapper around llama.cpp with plenty of QoL features.
 
 Ollama is connected directly to the Open WebUI as the main LLM backend.
@@ -81,6 +68,10 @@ Additionally, you can find a small [HTTP playbook](./http-catalog/ollama.http) i
 ---
 
 ### [llama.cpp](https://github.com/ggerganov/llama.cpp)
+
+> Handle: `llamacpp`
+> URL: [http://localhost:33831](http://localhost:33831)
+
 LLM inference in C/C++. Allows to bypass Ollama release cycle when needed - to get access to the latest models or features.
 
 #### Models
@@ -129,6 +120,9 @@ harbor exec llamacpp ./scripts/llama-bench --help
 
 ### [SearXNG](https://github.com/searxng/searxng)
 
+> Handle: `searxng`
+> URL: [http://localhost:33811/](http://localhost:33811/)
+
 A free internet metasearch engine which aggregates results from various search services and databases.
 
 Spin up with `harbor up searxng`. Once running, Open WebUI will automatically connect to the SearXNG instance for Web RAG feature.
@@ -140,6 +134,9 @@ Can be configured via the files in the `searxng` folder. [Configuration referenc
 ---
 
 ### [openedai-speech](https://github.com/matatonic/openedai-speech)
+
+> Handle: `tts`
+> URL: [http://localhost:33861/](http://localhost:33861/)
 
 An OpenAI API compatible text to speech server.
 
@@ -169,6 +166,10 @@ You can find more detailed documentation about `openedai-speech` configuration i
 ---
 
 ### [litellm](https://docs.litellm.ai/docs/)
+
+> Handle: `litellm`
+> URL: [http://localhost:33841/](http://localhost:33841/)
+
 LLM API Proxy/Gateway.
 
 LiteLLM is very useful for setups where the target LLM backend is either:
@@ -228,6 +229,9 @@ Please see [official LiteLLM documentation](https://docs.litellm.ai/docs/) for p
 ---
 
 ### [text-generation-inference](https://github.com/huggingface/text-generation-inference)
+
+> Handle: `tgi`
+> URL: [http://localhost:33851/](http://localhost:33851/)
 
 A Rust, Python and gRPC server for inference from HuggingFace.
 
@@ -294,11 +298,19 @@ harbor exec tgi text-generation-server --help
 
 ### [lmdeploy](https://lmdeploy.readthedocs.io/en/latest/get_started.html)
 
+> Handle: `lmdeploy`
+> URL: WIP
+
 A toolkit for deploying, and serving LLMs.
+
+WIP
 
 ---
 
 ### [hollama](https://github.com/fmaclen/hollama)
+
+> Handle: `hollama`
+> URL: [http://localhost:33871](http://localhost:33871)
 
 A minimal web-UI for talking to Ollama servers.
 Run with `harbor up hollama`. Unfortunately, there's no way to pre-configure Ollama URL, so has to be done manually.
