@@ -23,6 +23,8 @@ You can configure Open WebUI in three ways:
 > Handle: `ollama`
 > URL: [http://localhost:33821](http://localhost:33821)
 
+![Official Ollama logo](https://ollama.com/public/ollama.png)
+
 Ergonomic wrapper around llama.cpp with plenty of QoL features.
 
 Ollama is connected directly to the Open WebUI as the main LLM backend.
