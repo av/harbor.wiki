@@ -1,11 +1,4 @@
-### `harbor ln`
-
-Creates a symlink to the `harbor.sh` script in the `~/bin` directory. This allows you to run the script from any directory.
-
-```bash
-# Puts the script in the ~/bin directory
-harbor ln
-```
+# Compose Setup commands
 
 ### `harbor up <services>`
 
@@ -31,13 +24,6 @@ You can configure default set of services using the `harbor config` command.
 harbor config set services.default 'webui ollama searxng'
 ```
 
-### `harbor defaults`
-
-Displays the list of default services that will be started when running `harbor up`. Will include one LLM backend and one LLM frontend out of the box.
-
-```bash
-harbor defaults
-```
 
 ### `harbor down`
 
@@ -46,6 +32,7 @@ Stops all currently running services.
 ```bash
 harbor down
 ```
+
 
 ### `harbor ps`
 
@@ -69,45 +56,56 @@ harbor logs webui
 harbor logs webui ollama
 ```
 
-### `harbor help`
+### `harbor exec <service> <command>`
 
-Print basic help information to the console.
-
-```bash
-harbor help
-harbor --help
-```
-
-### `harbor version`
-
-Prints the current version of the Harbor script.
+Allows executing arbitrary commands in the container running given service. Useful for inspecting service at runtime or performing some custom operations that aren't natively covered by Harbor CLI.
 
 ```bash
-harbor version
-harbor --version
+# This is the same folder as "harbor/open-webui"
+harbor exec webui ls /app/backend/data
+
+# Check the processes in searxng container
+harbor exec searxng ps aux
 ```
 
-### `harbor hf`
+`exec` offers plenty of flexibility. Some useful examples below.
 
-Runs HuggingFace CLI in the container against the hosts' HuggingFace cache.
+Launch an interactive shell in the running container with one of the services.
 
 ```bash
-# All HF commands are available
-harbor hf --help
+# Launch "bash" in the ollama service
+harbor exec ollama bash
 
-# Show current cache status
-harbor hf scan-cache
+# You are then landed in the interactive
+# container shell
+$ root@279a3a523a0b:/#
 ```
 
-Harbor's `hf` CLI is expanded with some additional commands for convenience.
+Access useful scripts and CLIs from the `llamacpp`.
 
 ```bash
-# Get repository and file names from the HuggingFace URL
-harbor hf parse-url https://huggingface.co/user/repo/blob/main/file.gguf
-
-# > Repository: user/repo
-# > File: file.gguf
+# See .sh scripts from the llama.cpp
+harbor exec llamacpp ls ./scripts
+# Run one of the bundled CLI tools
+harbor exec llamacpp ./llama-bench --help
 ```
+
+### `harbor eject`
+
+Renders Harbor's Docker Compose configuration into a standalone config that can be moved and used elsewhere. Accepts the same options as `harbor up`.
+
+```bash
+# Eject with default services
+harbor eject
+
+# Eject with additional services
+harbor eject searxng
+
+# Likely, you want the output to be saved in a file
+harbor eject searxng llamacpp > docker-compose.harbor.yml
+```
+
+# Setup Management Commands
 
 ### `harbor ollama <command>`
 
@@ -173,20 +171,29 @@ harbor open litellm
 harbor url litellm
 ```
 
-### `harbor eject`
+### `harbor hf`
 
-Renders Harbor's Docker Compose configuration into a standalone config that can be moved and used elsewhere. Accepts the same options as `harbor up`.
+Runs HuggingFace CLI in the container against the hosts' HuggingFace cache.
 
 ```bash
-# Eject with default services
-harbor eject
+# All HF commands are available
+harbor hf --help
 
-# Eject with additional services
-harbor eject searxng
-
-# Likely, you want the output to be saved in a file
-harbor eject searxng llamacpp > docker-compose.harbor.yml
+# Show current cache status
+harbor hf scan-cache
 ```
+
+Harbor's `hf` CLI is expanded with some additional commands for convenience.
+
+```bash
+# Get repository and file names from the HuggingFace URL
+harbor hf parse-url https://huggingface.co/user/repo/blob/main/file.gguf
+
+# > Repository: user/repo
+# > File: file.gguf
+```
+
+# Harbor CLI Commands
 
 ### `harbor open <service>`
 
@@ -200,6 +207,42 @@ harbor open
 harbor open ollama
 ```
 
+
+### `harbor ln`
+
+Creates a symlink to the `harbor.sh` script in the `~/bin` directory. This allows you to run the script from any directory.
+
+```bash
+# Puts the script in the ~/bin directory
+harbor ln
+```
+
+### `harbor defaults`
+
+Displays the list of default services that will be started when running `harbor up`. Will include one LLM backend and one LLM frontend out of the box.
+
+```bash
+harbor defaults
+```
+
+### `harbor help`
+
+Print basic help information to the console.
+
+```bash
+harbor help
+harbor --help
+```
+
+### `harbor version`
+
+Prints the current version of the Harbor script.
+
+```bash
+harbor version
+harbor --version
+```
+
 ### `harbor url <service>`
 
 Prints the URL of the service to the terminal.
@@ -208,40 +251,6 @@ Prints the URL of the service to the terminal.
 # With default settings, this will print
 # http://localhost:33831
 harbor url llamacpp
-```
-
-### `harbor exec <service> <command>`
-
-Allows executing arbitrary commands in the container running given service. Useful for inspecting service at runtime or performing some custom operations that aren't natively covered by Harbor CLI.
-
-```bash
-# This is the same folder as "harbor/open-webui"
-harbor exec webui ls /app/backend/data
-
-# Check the processes in searxng container
-harbor exec searxng ps aux
-```
-
-`exec` offers plenty of flexibility. Some useful examples below.
-
-Launch an interactive shell in the running container with one of the services.
-
-```bash
-# Launch "bash" in the ollama service
-harbor exec ollama bash
-
-# You are then landed in the interactive
-# container shell
-$ root@279a3a523a0b:/#
-```
-
-Access useful scripts and CLIs from the `llamacpp`.
-
-```bash
-# See .sh scripts from the llama.cpp
-harbor exec llamacpp ls ./scripts
-# Run one of the bundled CLI tools
-harbor exec llamacpp ./llama-bench --help
 ```
 
 ### `harbor config`
