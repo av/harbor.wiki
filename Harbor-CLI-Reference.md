@@ -157,6 +157,22 @@ harbor tgi revision 4.0bpw
 harbor config set tgi.model.specifier '--model-id repo/model --quantize awq --revision 3_5'
 ```
 
+### `harbor litellm <command>`
+Runs CLI tasks specific to managing `litellm` service.
+
+```bash
+# change default username and password to use litellm UI
+harbor litellm username admin
+harbor litellm password admin
+
+# Open LiteLLM UI in the browser
+harbor litellm ui
+# Note that it's different from the main litellm endpoint
+# that can be opened/accessed with general commands:
+harbor open litellm
+harbor url litellm
+```
+
 ### `harbor eject`
 
 Renders Harbor's Docker Compose configuration into a standalone config that can be moved and used elsewhere. Accepts the same options as `harbor up`.
