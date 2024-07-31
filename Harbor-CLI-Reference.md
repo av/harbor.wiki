@@ -41,9 +41,12 @@ harbor pull searxng
 Stops all currently running services.
 
 ```bash
+# Stop all services
 harbor down
-```
 
+# Pass down options to docker-compose
+harbor down --remove-orphans
+```
 
 ### `harbor ps`
 
