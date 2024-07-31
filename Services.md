@@ -3,6 +3,8 @@
 > Handle: `webui`
 > URL: [http://localhost:33801](http://localhost:33801)
 
+![Demo GIF from official Open WebUI docs](https://docs.openwebui.com/assets/images/demo-d3952c8561c4808c1d447fc061c71174.gif)
+
 Extensible, self-hosted interface for AI that adapts to your workflow. Open WebUI provides plenty of features and QoL goodies for working with LLMs. Notably:
 - Model management - create model instances with pre-configured settings, chat with multiple models at once
 - Prompt library
