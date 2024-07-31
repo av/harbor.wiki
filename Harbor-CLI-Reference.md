@@ -24,6 +24,17 @@ You can configure default set of services using the `harbor config` command.
 harbor config set services.default 'webui ollama searxng'
 ```
 
+### `harbor pull <services>`
+
+Pulls the latest images for the selected services. Note that it works with harbor service handles instead of docker container names (those will match for primary service container, however).
+
+```bash
+# Pull the latest images for the default services
+harbor pull
+
+# Pull the latest images for additional services
+harbor pull searxng
+```
 
 ### `harbor down`
 
@@ -200,13 +211,28 @@ harbor hf parse-url https://huggingface.co/user/repo/blob/main/file.gguf
 Opens the service URL in the default browser. In case of API services, you'll see the response from the service main endpoint.
 
 ```bash
-# Webui is default service to open
+# Without any arguments, will open
+# the service from main.ui config field
 harbor open
 
+# `harbor open` will now open hollama
+# by default
+harbor config set main.ui hollama
+
 # Open a specific service
+# using its handle
 harbor open ollama
 ```
 
+### `harbor url <service>`
+
+Prints the URL of the service to the terminal.
+
+```bash
+# With default settings, this will print
+# http://localhost:33831
+harbor url llamacpp
+```
 
 ### `harbor ln`
 
@@ -219,10 +245,22 @@ harbor ln
 
 ### `harbor defaults`
 
-Displays the list of default services that will be started when running `harbor up`. Will include one LLM backend and one LLM frontend out of the box.
+Displays or sets the list of default services that will be started when running `harbor up`. Will include one LLM backend and one LLM frontend out of the box.
 
 ```bash
+# Show the current default services
 harbor defaults
+
+# Set new default services
+harbor defaults webui ollama searxng
+
+# This is an alias for the
+# services.default config field
+harbor config set services.default 'webui ollama searxng'
+
+# You can also configure it
+# via the .env file
+cat ./.env | grep HARBOR_SERVICES_DEFAULT
 ```
 
 ### `harbor help`
@@ -241,16 +279,6 @@ Prints the current version of the Harbor script.
 ```bash
 harbor version
 harbor --version
-```
-
-### `harbor url <service>`
-
-Prints the URL of the service to the terminal.
-
-```bash
-# With default settings, this will print
-# http://localhost:33831
-harbor url llamacpp
 ```
 
 ### `harbor config`

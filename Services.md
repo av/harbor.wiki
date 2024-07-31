@@ -26,6 +26,8 @@ Extensible, self-hosted interface for AI that adapts to your workflow. Open WebU
 - Persistent chat history
 - Document RAG
 
+#### Configuration
+
 You can configure Open WebUI in three ways:
 - Via WebUI itself: changes are saved in the `webui/config.json` file
 - Via the `webui/config.json` file: changes are applied after restarting the Harbor
@@ -66,7 +68,33 @@ You can configure Open WebUI in three ways:
 
 Enhanced ChatGPT Clone: Features OpenAI, Assistants API, Azure, Groq, GPT-4 Vision, Mistral, Bing, Anthropic, OpenRouter, Vertex AI, Gemini, AI model switching, message search, langchain, DALL-E-3, ChatGPT Plugins, OpenAI Functions, Secure Multi-User System, Presets, completely open-source for self-hosting. More features in development.
 
+#### Starting
 
+```bash
+# Will start librechat alongside
+# the default webui
+harbor up librechat
+```
+
+If you want to make LibreChat your default UI, please see the information below:
+```bash
+# Replace the default webui with librechat
+# afterwards, you can just run `harbor up`
+harbor defaults ollama librechat
+# You'll also want to set librechat as a main UI
+harbor config set ui.main librechat
+# That'll allow you to open the LibreChat
+# directly with
+harbor open
+```
+
+#### Configuration
+
+LibreChat comes with a lot of features and settings that can be adjusted to your liking. Harbor will keep all the relevant files in the `librechat` folder of the workspace.
+
+- [Official Configuration reference](https://www.librechat.ai/docs/configuration)
+- [./librechat/librechat.yml](../blob/main/librechat/librechat.yml) - main configuration file
+- [./librechat/.env](../blob/main/librechat/.env) - service-specific environment variables
 
 ---
 
