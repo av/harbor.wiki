@@ -23,7 +23,7 @@ You can configure Open WebUI in three ways:
 > Handle: `ollama`
 > URL: [http://localhost:33821](http://localhost:33821)
 
-![Official Ollama logo](https://ollama.com/public/ollama.png)
+![Official Ollama logo](https://dcbadge.vercel.app/api/server/ollama?style=flat&compact=true)
 
 Ergonomic wrapper around llama.cpp with plenty of QoL features.
 
