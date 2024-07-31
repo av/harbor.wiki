@@ -371,6 +371,8 @@ harbor open hollama
 
 ### [langfuse](https://github.com/langfuse/langfuse)
 
+![Langfuse screenshot](./langfuse.png)
+
 🪢 Open source LLM engineering platform.
 
 Spin up with:
