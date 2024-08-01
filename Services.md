@@ -295,6 +295,73 @@ harbor exec llamacpp ./scripts/llama-bench --help
 
 ---
 
+### [vLLM](https://github.com/vllm-project/vllm)
+
+> Handle: `vllm`
+> URL: [http://localhost:33911](http://localhost:33911)
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vllm-project/vllm/main/docs/source/assets/logos/vllm-logo-text-dark.png">
+    <img alt="vLLM" src="https://raw.githubusercontent.com/vllm-project/vllm/main/docs/source/assets/logos/vllm-logo-text-light.png" width=55%>
+  </picture>
+</p>
+
+A high-throughput and memory-efficient inference and serving engine for LLMs
+
+#### Models
+
+- [Official vLLM models](https://docs.vllm.ai/en/latest/models/supported_models.html)
+- [Quantization kernels](https://docs.vllm.ai/en/latest/quantization/supported_hardware.html)
+
+Once you've found a model you want to run, you can configure it with Harbor:
+
+```bash
+# This propagates the settings
+# to the relevant configuration files
+harbor vllm model google/gemma-2-2b-it
+
+# To run a gated model, ensure that you've
+# also set your Huggingface API Token
+harbor hf token <your-token>
+```
+
+#### Starting
+
+```bash
+harbor up vllm
+```
+
+vLLMs OpenAI API is not fully complete, so preferred way is to run it behind the `litellm` service:
+
+```bash
+# Litellm is automatically
+# configured to point to vllm
+harbor up vllm litellm
+```
+
+#### Configuration
+
+- [Engine CLI Arguments](https://docs.vllm.ai/en/latest/models/engine_args.html)
+- [Environment Variables](https://docs.vllm.ai/en/latest/serving/env_vars.html)
+
+You can configure specific portions of vllm via Harbor CLI:
+
+```bash
+# Get/Set the extra arguments
+harbor vllm args
+harbor vllm args '--dtype bfloat16 --code-revision 3.5'
+
+# Select attention backend
+harbor vllm attention ROCM_FLASH
+
+harbor config set vllm.host.port 4090
+```
+
+You can specify more options directly via the `.env` file.
+
+---
+
 ### [openedai-speech](https://github.com/matatonic/openedai-speech)
 
 > Handle: `tts`
@@ -395,6 +462,10 @@ harbor tgi args '--rope-factor 4.0'
 # Alternatively, you can provide a full
 # set of args for the TGI CLI in one go
 harbor config set tgi.model.specifier '--model-id repo/model --quantize awq --revision 3_5'
+
+# To run a gated model, ensure that you've
+# also set your Huggingface API Token
+harbor hf token <your-token>
 ```
 
 TGI will serve one model at a time and must be restarted to switch models.

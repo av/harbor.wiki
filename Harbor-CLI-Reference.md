@@ -34,6 +34,11 @@ harbor pull
 
 # Pull the latest images for additional services
 harbor pull searxng
+
+# Pull everything (used or not)
+# ⚠️ Warning: This will consume
+# a few dozen gigabytes of bandwidth
+harbor pull "*"
 ```
 
 ### `harbor down`
@@ -102,6 +107,53 @@ Access useful scripts and CLIs from the `llamacpp`.
 harbor exec llamacpp ls ./scripts
 # Run one of the bundled CLI tools
 harbor exec llamacpp ./llama-bench --help
+```
+
+Ensuring that the service is running might not be convenient. See [`harbor run`](#harbor-run-service-command) and [`harbor cmd`](#harbor-cmd-services).
+
+### `harbor run <service> <command>`
+
+Unlike [`harbor exec`](#harbor-exec-service-command), `harbor run` starts a new container with the given command. This is useful for running one-off commands or scripts that don't require the service to be running. Note that the command accepts the service handle, not the container name, main container for the service will be used.
+
+```bash
+# Run a one-off command in the litellm service
+harbor run litellm --help
+```
+
+This command has a pretty rigid structure, it doesn't allow you to override the entypoint or run an interactive shell. See [`harbor exec`](#harbor-exec-service-command) and [`harbor cmd`](#harbor-cmd-services) for more flexibility.
+
+```bash
+harbor run litellm --help
+# Will run the same command as
+$(harbor cmd litellm) run litellm --help
+```
+
+### `harbor cmd <services>`
+
+Prepares the same `docker compose` call that is used by the Harbor itself, you can then use it to run arbitrary Docker commands.
+
+```bash
+# Will print docker compose command
+# that is used to start these services
+harbor cmd webui litellm vllm
+```
+
+It's most useful to be combined with eval of the returned command.
+
+```bash
+$(harbor cmd litellm) run litellm --help
+# Unlike exec, this doesn't require service to be running
+$(harbor cmd litellm) run -it --entrypoint bash litellm
+
+# Note, this is not an equivalent of `harbor down`,
+# It'll only shut down default services.
+$(harbor cmd) down
+
+# Harbor has a special wildcard notation for compose commands.
+# Note the quotes around the wildcard (otherwise it'll be expanded by the shell)
+$(harbor cmd "*") down
+# And now, this is an equivalent of
+harbor down
 ```
 
 ### `harbor eject`
@@ -199,12 +251,66 @@ harbor hf scan-cache
 
 Harbor's `hf` CLI is expanded with some additional commands for convenience.
 
+#### `harbor hf parse-url <url>`
+
+Parses the HuggingFace URL and prints the repository and file names. Useful for setting the model in the `llamacpp` service.
+
 ```bash
 # Get repository and file names from the HuggingFace URL
 harbor hf parse-url https://huggingface.co/user/repo/blob/main/file.gguf
-
 # > Repository: user/repo
 # > File: file.gguf
+```
+
+#### `harbor hf token`
+
+Manage HF token for accessing private/gated models.
+
+```bash
+# Set the token
+harbor hf token <token>
+
+# Show the token
+harbor hf token
+```
+
+### `harbor vllm`
+
+Runs CLI tasks specific to managing `vllm` service.
+
+#### `harbor vllm model`
+
+Get/set the model currently configured to run.
+
+```bash
+# Show the model currently configured to run
+harbor vllm model
+# Set a new model to run via a repository specifier
+harbor vllm model user/repo
+```
+
+#### `harbor vllm args`
+
+Manage extra arguments to pass to the `vllm` engine.
+
+```bash
+# Show the current arguments
+harbor vllm args
+
+# Set new arguments
+harbor vllm args '--served-model-name vllm --device cpu'
+```
+
+#### `harbor vllm attention`
+
+Select one of the attention backends. See [VLLM_ATTENTION_BACKEND](https://docs.vllm.ai/en/latest/serving/env_vars.html) in the official env var docs for reference.
+
+```bash
+# Show the current attention backend
+harbor vllm attention
+
+# Set a new attention backend
+harbor vllm attention 'ROCM_FLASH'
 ```
 
 # Harbor CLI Commands
