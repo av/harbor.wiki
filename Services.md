@@ -26,6 +26,18 @@ Extensible, self-hosted interface for AI that adapts to your workflow. Open WebU
 - Persistent chat history
 - Document RAG
 
+#### Starting
+
+`webui` is one of the default services in Harbor, so you don't need to specify anything special to start it.
+
+```bash
+# webui is one of the
+# default services
+harbor up
+```
+
+See [`harbor defaults`](./Harbor-CLI-Reference.md#harbor-defaults) on managing default services.
+
 #### Configuration
 
 You can configure Open WebUI in three ways:
@@ -128,6 +140,11 @@ harbor open hollama
 #### Starting
 
 ```bash
+# [Optional] BionicGPT requires quite a
+# few services. You might want to pull them
+# ahead of starting the service
+harbor pull bionicgpt
+
 # Will start bionicgpt alongside
 # the default webui
 harbor up bionicgpt
@@ -157,6 +174,17 @@ This section covers services that provide the LLM inference capabilities.
 Ergonomic wrapper around llama.cpp with plenty of QoL features.
 
 Ollama is connected directly to the Open WebUI as the main LLM backend.
+
+#### Starting
+
+Ollama is one of the default services, so you don't need to specify anything special to start it.
+
+```bash
+
+harbor up
+```
+
+See [`harbor defaults`](./Harbor-CLI-Reference.md#harbor-defaults) on managing default services.
 
 #### Models
 
@@ -213,6 +241,16 @@ Additionally, you can find a small [HTTP playbook](./http-catalog/ollama.http) i
 
 LLM inference in C/C++. Allows to bypass Ollama release cycle when needed - to get access to the latest models or features.
 
+#### Starting
+
+`llamacpp` docker image is quite large due to dependency on CUDA and other libraries. You might want to pull it ahead of time.
+
+```bash
+# [Optional] Pull the llamacpp
+# images ahead of starting the service
+harbor pull llamacpp
+```
+
 #### Models
 
 You can find GGUF models to run on Huggingface [here](https://huggingface.co/models?sort=trending&search=gguf). After you find a model you want to run, grab the URL from the browser address bar and pass it to the `harbor config`
@@ -264,7 +302,13 @@ harbor exec llamacpp ./scripts/llama-bench --help
 
 An OpenAI API compatible text to speech server.
 
+#### Starting
+
 ```bash
+# [Optional] Pull the tts images
+# ahead of starting the service
+harbor pull tts
+
 # Sping up Harbor with the TTS instance
 harbor up tts
 ```
@@ -310,9 +354,15 @@ You can find more detailed documentation about `openedai-speech` configuration i
 
 A Rust, Python and gRPC server for inference from HuggingFace.
 
+#### Starting
+
 TGI's API is not fully compatible with Open Webui, so you also need to use `litellm` if you need to connect them together.
 
 ```bash
+# [Optional] Pull the tgi images
+# ahead of starting the service
+harbor pull tgi
+
 # Harbor's litellm is pointing to the tgi
 # by default as well
 harbor up tgi litellm
@@ -361,7 +411,7 @@ ROPE_SCALING=linear
 harbor tgi args '--rope-factor 4.0'
 ```
 
-### CLI tools
+#### CLI tools
 
 When `tgi` service is running, you can access embedded tools via `exec`:
 
@@ -395,7 +445,21 @@ Additional services that can be integrated with various Frontends and Backends t
 
 A free internet metasearch engine which aggregates results from various search services and databases.
 
+#### Starting
+
 Spin up with `harbor up searxng`. Once running, Open WebUI will automatically connect to the SearXNG instance for Web RAG feature.
+
+```bash
+# [Optional] Pull the searxng images
+# ahead of starting the service
+harbor pull searxng
+
+# Start the service
+harbor up searxng
+
+# You can also use SearXNG on its own
+harbor open searxng
+```
 
 #### Configuration
 
@@ -419,6 +483,11 @@ LiteLLM is very useful for setups where the target LLM backend is either:
 #### Starting
 
 ```bash
+# [Optional] Pull the litellm images
+# ahead of starting the service
+harbor pull litellm
+
+# Start the service
 harbor up litellm
 ```
 
@@ -472,8 +541,15 @@ Please see [official LiteLLM documentation](https://docs.litellm.ai/docs/) for p
 
 🪢 Open source LLM engineering platform.
 
+#### Starting
+
 Spin up with:
 ```bash
+# [Optional] Pull the langfuse images
+# ahead of starting the service
+harbor pull langfuse
+
+# Start the service
 harbor up langfuse
 ```
 
