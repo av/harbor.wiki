@@ -362,6 +362,35 @@ You can specify more options directly via the `.env` file.
 
 ---
 
+### [Aphrodite Engine](https://github.com/PygmalionAI/aphrodite-engine)
+
+> Handle: `aphrodite`
+> URL: [http://localhost:33921](http://localhost:33921)
+
+![aphrodite](https://raw.githubusercontent.com/PygmalionAI/aphrodite-engine/main/assets/aphrodite.png)
+
+PygmalionAI's large-scale inference engine
+
+#### Models
+
+- [Official Quantization docs](https://github.com/PygmalionAI/aphrodite-engine/wiki/8.-Quantization)
+- [Supported Model Architectures](https://github.com/PygmalionAI/aphrodite-engine/tree/main/aphrodite/modeling/models)
+
+#### Configuration
+
+- [Official Engine Options docs](https://github.com/PygmalionAI/aphrodite-engine/wiki/3.-Engine-Options)
+
+```bash
+# Get/set the model to run
+harbor aphrodite model user/repo
+
+# Get/Set the extra arguments for
+# the aphrodite engine
+harbor aphrodite args
+```
+
+---
+
 ### [openedai-speech](https://github.com/matatonic/openedai-speech)
 
 > Handle: `tts`
