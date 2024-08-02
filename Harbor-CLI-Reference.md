@@ -68,6 +68,16 @@ harbor pull searxng
 harbor pull "*"
 ```
 
+### `harbor build <services>`
+
+Builds the images for the selected services. Mostly relevant for services that have their `Dockerfile` local in the Harbor repository.
+
+```bash
+# HF Downloader is an example of a service that
+# has a local Dockerfile
+harbor build hfdownload
+```
+
 ### `harbor ps`
 
 Proxy to `docker-compose ps` command. Displays the status of all services.
@@ -141,6 +151,14 @@ This command has a pretty rigid structure, it doesn't allow you to override the 
 harbor run litellm --help
 # Will run the same command as
 $(harbor cmd litellm) run litellm --help
+```
+
+### `harbor shell <service>`
+
+Launch interactive shell in the service's container. Useful for debug and inspection.
+
+```bash
+harbor shell tabbyui
 ```
 
 ### `harbor cmd <services>`
@@ -289,6 +307,47 @@ harbor hf token <token>
 harbor hf token
 ```
 
+#### `harbor hf dl`
+
+This is a proxy for the awesome [HuggingFaceModelDownloader](https://github.com/bodaay/HuggingFaceModelDownloader) CLI pre-configured to run in the same way as the other Harbor services.
+
+```bash
+# See the original help
+harbor hf dl --help
+
+# EXL2 example
+#
+# -s ./hf - Save the model to global HuggingFace cache (mounted to ./hf)
+# -c 10   - make download go brr with 10 concurrent connections
+# -m      - model specifier in user/repo format
+# -b      - model revision/branch specifier (where applicable)
+harbor hf dl -c 10 -m turboderp/TinyLlama-1B-exl2 -b 2.3bpw -s ./hf
+
+# GGUF example
+#
+# -s ./llama.cpp - Save the model to global llama.cpp cache (mounted to ./llama.cpp)
+# -c 10          - make download go brr with 10 concurrent connections
+# -m             - model specifier in user/repo format
+# :Q2_K          - file filter postfix - will only download files with this postfix
+harbor hf dl -c 10 -m TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF:Q2_K -s ./llama.cpp
+```
+
+#### `harbor hf find <query>`
+
+A shortcut from the terminal to the HuggingFace model search. It will open the search results in the default browser.
+
+```bash
+# Search for the models with the query
+harbor hf find gguf gemma-2
+# will open this URL
+# https://huggingface.co/models?sort=trending&search=gguf%20gemma-2
+
+# Search for the models with the query
+harbor hf find exl2 gemma-2-2b
+# will open this URL
+# https://huggingface.co/models?sort=trending&search=exl2%20gemma-2-2b
+```
+
 ### `harbor vllm`
 
 Runs CLI tasks specific to managing `vllm` service.
@@ -421,6 +480,51 @@ harbor config get openai.urls
 ```
 
 When settings API URLs, the first one is also propagated to be the "default" one, for services that require strictly one URL.
+
+### `harbor tabbyapi <command>`
+
+Manage TabbyAPI-related configurations for related services.
+
+#### `harbor tabbyapi model`
+
+Get/Set the model currently configured to run.
+
+```bash
+# Show the model currently configured to run
+harbor tabbyapi model
+
+# Set a new model to run via a repository specifier
+harbor tabbyapi model user/repo
+# For example:
+harbor tabbyapi model Annuvin/gemma-2-2b-it-abliterated-4.0bpw-exl2
+```
+
+#### `harbor tabbyapi args`
+
+Manage extra arguments to pass to the `tabbyapi` engine. See the arguments in official [Configuration Wiki](https://github.com/theroyallab/tabbyAPI/wiki/2.-Configuration).
+
+```bash
+# Show the current arguments
+harbor tabbyapi args
+
+# Set new arguments
+harbor tabbyapi args --log-prompt true
+```
+
+You can find some other items not listed above running the `tabbyapi` CLI with Harbor:
+
+```bash
+harbor run tabbyapi --help
+```
+
+#### `harbor tabbyapi docs`
+
+When `tabbyapi` is running - will open the Docs Swagger UI in the default browser.
+
+```bash
+harbor tabbyapi docs
+```
+
 
 # Harbor CLI Commands
 

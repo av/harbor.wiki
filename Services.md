@@ -188,7 +188,9 @@ See [`harbor defaults`](./Harbor-CLI-Reference.md#harbor-defaults) on managing d
 
 #### Models
 
-You can manage Ollama models right from the [Open WebUI Admin Settings](http://localhost:33801/admin/settings/). The models are stored in the global ollama cache on your local machine.
+You can discover new models via Ollama's [model library](https://ollama.com/library).
+
+Management of the models is possible right from the [Open WebUI Admin Settings](http://localhost:33801/admin/settings/). The models are stored in the global ollama cache on your local machine.
 
 Alternatively, you can use `ollama` CLI itself.
 
@@ -256,6 +258,9 @@ harbor pull llamacpp
 You can find GGUF models to run on Huggingface [here](https://huggingface.co/models?sort=trending&search=gguf). After you find a model you want to run, grab the URL from the browser address bar and pass it to the `harbor config`
 
 ```bash
+# Quick lookup for the models
+harbof hf find gguf
+
 # Set the model to run
 # Config accepts a full URL (from Browser address bar)
 harbor llamacpp model https://huggingface.co/user/repo/file.gguf
@@ -317,6 +322,10 @@ A high-throughput and memory-efficient inference and serving engine for LLMs
 Once you've found a model you want to run, you can configure it with Harbor:
 
 ```bash
+# Quickly lookup some of the compatible quants
+harbor hf find awq
+harbor hf find gptq
+
 # This propagates the settings
 # to the relevant configuration files
 harbor vllm model google/gemma-2-2b-it
@@ -359,6 +368,71 @@ harbor config set vllm.host.port 4090
 ```
 
 You can specify more options directly via the `.env` file.
+
+---
+
+### [TabbyAPI](https://github.com/theroyallab/tabbyAPI)
+
+> Handle: `tabbyapi`
+> URL: [http://localhost:33931](http://localhost:33931)
+
+<p align="left">
+    <img src="https://img.shields.io/badge/Python-3.10%20|%203.11%20|%203.12-blue" alt="Python 3.10, 3.11, and 3.12">
+    <a href="/LICENSE">
+        <img src="https://img.shields.io/badge/License-AGPLv3-blue.svg" alt="License: AGPL v3"/>
+    </a>
+    <a href="https://discord.gg/sYQxnuD7Fj">
+        <img src="https://img.shields.io/discord/545740643247456267.svg?logo=discord&color=blue" alt="Discord Server"/>
+    </a>
+</p>
+
+<p align="left">
+    <a href="https://theroyallab.github.io/tabbyAPI">
+        <img src="https://img.shields.io/badge/Documentation-API-orange" alt="Developer facing API documentation">
+    </a>
+</p>
+
+<p align="left">
+    <a href="https://ko-fi.com/I2I3BDTSW">
+        <img src="https://img.shields.io/badge/Support_on_Ko--fi-FF5E5B?logo=ko-fi&style=for-the-badge&logoColor=white" alt="Support on Ko-Fi">
+    </a>
+</p>
+
+An OAI compatible exllamav2 API that's both lightweight and fast
+
+#### Models
+
+- Supports same set of models as exllamav2
+
+```bash
+# Quickly lookup models
+harbor hf find exl2
+
+# You need to download the model first
+harbor hf dl -m Annuvin/gemma-2-2b-it-abliterated-4.0bpw-exl2 -s ./hf
+# If pulling from the closed or gated repo
+harbor hf token <your-token>
+
+# You can then use model specifier
+harbor tabbyapi model Annuvin/gemma-2-2b-it-abliterated-4.0bpw-exl2
+```
+#### Starting
+
+TabbyAPI exposes an OpenAI-compatible API and can be used with related services directly.
+
+```bash
+# [Optional] Pull the tabbyapi images
+harbor pull tabbyapi
+
+# Start the service
+harbor up tabbyapi
+
+# [Optional] Set additional arguments
+harbor tabbyapi args --log-prompt true
+
+# See TabbyAPI docs
+harbor tabbyapi docs
+```
 
 ---
 
