@@ -313,6 +313,100 @@ harbor vllm attention
 harbor vllm attention 'ROCM_FLASH'
 ```
 
+### `harbor webui`
+
+Runs CLI tasks specific to managing `webui` service.
+
+#### `harbor webui secret <secret>`
+
+Get/Set the secret JWT key for the webui service. Allows Open WebUI JWT tokens to remain valid between Harbor restarts.
+
+```bash
+# Show the current secret
+harbor webui secret
+
+# Set a new secret
+harbor webui secret sk-203948
+```
+
+#### `harbor webui name <name>`
+
+Get/Set the name of the service for Open WebUI (by default "Harbor").
+
+```bash
+# Show the current name
+harbor webui name
+
+# Set a new name
+harbor webui name "Pirate Harbor"
+```
+
+#### `harbor webui log <level>`
+
+Get/Set the log level for the webui service. Allows to control the verbosity of the logs. See [Official logging documentation](https://docs.openwebui.com/getting-started/logging/#application-serverbackend-logging).
+
+```bash
+# INFO is the default log level
+harbor webui log
+
+# Set to DEBUG for more visibility
+harbor webui log DEBUG
+```
+
+### `harbor openai <command>`
+
+Manage OpenAI-related configurations for related services.
+
+One unusual thing is that Harbor allows setting up multiple OpenAI APIs and Keys. This is mostly useful for the services that support such a configuraion, for example LiteLLM or Open WebUI.
+
+When setting one or more Keys/URLs - the first one will be propagated to serve as "default" for services that require strictly one url/key pair.
+
+#### `harbor openai keys`
+
+Manage OpenAI API keys for the services that require them.
+
+```bash
+# Show the current API keys
+harbor openai keys
+harbor openai keys ls
+
+# Add a new API key
+harbor openai keys add <key>
+
+# Remove an API key
+harbor openai keys rm <key>
+# Remove by index (zero-based)
+harbor openai keys rm 0
+
+# Underlying config option
+harbor config get openai.keys
+```
+
+When settings API keys, the first one is also propagated to be the "default" one, for services that require strictly one key.
+
+#### `harbor openai urls`
+
+Manage OpenAI API URLs for the services that require them.
+
+```bash
+# Show the current URLs
+harbor openai urls
+harbor openai urls ls
+
+# Add a new URL
+harbor openai keys add <url>
+
+# Remove a URL
+harbor openai keys rm <url>
+# Remove by index (zero-based)
+harbor openai keys rm 0
+
+# Underlying config option
+harbor config get openai.urls
+```
+
+When settings API URLs, the first one is also propagated to be the "default" one, for services that require strictly one URL.
+
 # Harbor CLI Commands
 
 ### `harbor open <service>`
@@ -359,9 +453,18 @@ Displays or sets the list of default services that will be started when running 
 ```bash
 # Show the current default services
 harbor defaults
+harbor defaults ls
 
-# Set new default services
-harbor defaults webui ollama searxng
+# Add a new default service
+harbor defaults add tts
+
+# Remove a default service
+harbor defaults rm tts
+# Remove by index (zero-based)
+harbor defaults rm 0
+
+# Remove all services from the default list
+harbor defaults rm
 
 # This is an alias for the
 # services.default config field
@@ -417,4 +520,15 @@ Translating CLI config fields to `.env` file variables:
 webui.host.port -> HARBOR_WEBUI_HOST_PORT
 webui_host_port -> HARBOR_WEBUI_HOST_PORT
 WEBUI_HOST_PORT -> HARBOR_WEBUI_HOST_PORT
+```
+
+### `harbor dive <image>`
+
+Launched a Docker container with the [Dive CLI](https://github.com/wagoodman/dive) to inspect the given image layers and sizes.
+
+Might be integrated with service handles in the future.
+
+```bash
+# Dive into the latest image of the webui service
+harbor dive ghcr.io/open-webui/open-webui
 ```
