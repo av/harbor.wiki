@@ -547,7 +547,7 @@ A free internet metasearch engine which aggregates results from various search s
 
 #### Starting
 
-Spin up with `harbor up searxng`. Once running, Open WebUI will automatically connect to the SearXNG instance for Web RAG feature.
+Spin up with `harbor up searxng`.
 
 ```bash
 # [Optional] Pull the searxng images
@@ -560,6 +560,10 @@ harbor up searxng
 # You can also use SearXNG on its own
 harbor open searxng
 ```
+
+When running SearXNG, Open WebUI is automatically configured to use it for the Web RAG functionality.
+
+![Screenshot of Open WebUI Web RAG Functionality](./seaxng-webrag.png)
 
 #### Configuration
 
