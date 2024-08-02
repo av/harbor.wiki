@@ -1,6 +1,6 @@
 Known compatibility issues between the services and models.
 
-#### Format
+## Format
 
 The format of the page is as follows:
 
