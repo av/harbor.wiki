@@ -565,11 +565,6 @@ harbor open searxng
 
 Can be configured via the files in the `searxng` folder. [Configuration reference](https://docs.searxng.org/user/configured_engines.html).
 
-#### Compatibility
-
-- `searxng` x `webui`
-  - OpenWebUI will try sending chat completion requests that are including a system role which is not supported by all models (for example Google Gemma 2) - in such cases WebRAG will fail
-
 ---
 
 ### [🚅 LiteLLM](https://docs.litellm.ai/docs/)

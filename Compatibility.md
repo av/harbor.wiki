@@ -1,0 +1,26 @@
+Known compatibility issues between the services and models.
+
+#### Format
+
+The format of the page is as follows:
+
+```markdown
+## Service | Model
+
+Short description of nature/cause of the issue
+
+### Affected Service, Model (or combination)
+
+Description of the issue affects the service or combination of services, possible workaround.
+```
+## Gemma 2
+
+Gemma 2 models lack a system prompt.
+
+### `vllm` x `searxng` x `webui`
+
+When WebRAG is enabled, Open WebUI will send requests to the respective backend that will use the system role (for RAG). Such requests will fail with Gemma 2 (or other models without system prompt support) when running against VLLM.
+
+#### Workaround
+
+Unfortunately - switch to another model. Alternatively, disable WebRAG.
