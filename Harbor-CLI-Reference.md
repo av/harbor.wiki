@@ -24,6 +24,33 @@ You can configure default set of services using the `harbor config` command.
 harbor config set services.default 'webui ollama searxng'
 ```
 
+### `harbor down`
+
+Stops all currently running services.
+
+```bash
+# Stop all services
+harbor down
+
+# Pass down options to docker-compose
+harbor down --remove-orphans
+```
+
+### `harbor restart <services>`
+
+Restarts Harbor stack. Very useful for adjusting the configuration on the fly.
+
+```bash
+# Restart everything
+harbor restart
+
+# Restart a specific service only
+harbor restart tabbyapi
+# 🚩 Restarting a single service might be
+# finicky, if something doesn't look right
+# try down/up cycle instead
+```
+
 ### `harbor pull <services>`
 
 Pulls the latest images for the selected services. Note that it works with harbor service handles instead of docker container names (those will match for primary service container, however).
@@ -39,18 +66,6 @@ harbor pull searxng
 # ⚠️ Warning: This will consume
 # a few dozen gigabytes of bandwidth
 harbor pull "*"
-```
-
-### `harbor down`
-
-Stops all currently running services.
-
-```bash
-# Stop all services
-harbor down
-
-# Pass down options to docker-compose
-harbor down --remove-orphans
 ```
 
 ### `harbor ps`
