@@ -709,6 +709,73 @@ Can be configured via the files in the `searxng` folder. [Configuration referenc
 
 ---
 
+### [Plandex](https://github.com/plandex-ai/plandex)
+
+> Handle: `plandex`
+> URL: [http://localhost:33941/](http://localhost:33941/)
+
+<div align="center">
+ <a href="https://plandex.ai">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/plandex-logo-dark.png"/>
+    <source media="(prefers-color-scheme: light)" srcset="images/plandex-logo-light.png"/>
+    <img width="400" src="images/plandex-logo-dark-bg.png"/>
+ </a>
+ <br />
+</div>
+
+<p align="center">
+  <a href="#install">
+    <b>30-Second Install</b>
+  </a>
+   ·
+  <a href="https://plandex.ai">
+    <b>Website</b>
+  </a>
+   ·
+  <a href="https://docs.plandex.ai/">
+    <b>Docs</b>
+  </a>
+   ·
+  <a href="#more-examples-">
+    <b>Examples</b>
+  </a>
+   ·
+  <a href="https://docs.plandex.ai/hosting/self-hosting">
+    <b>Self-Hosting</b>
+  </a>
+</p>
+
+AI driven development in your terminal. Designed for large, real-world tasks.
+
+#### Starting
+
+Kudos to @whipash for the rolling release images for Plandex.
+
+```bash
+# [Optional] pre-pull related images
+harbor pull plandex
+
+# [Optional] check that dockerized plandex
+# CLI functions as expected
+harbor plandex --help # Should print Plandex CLI help
+```
+
+Plandex uses a client-server architecture. It means that to use the CLI you still need to have the service running in the background.
+
+```bash
+# Run plandex service
+harbor up plandex
+
+# Run healthcheck against the Plandex service
+harbor plandex health # should print "OK"
+```
+
+- [Plandex + Harbor + Ollama](./services/plandex.md) - example setup and configuration
+- [Official documentation](https://docs.plandex.ai/intro)
+
+---
+
 ### [🚅 LiteLLM](https://docs.litellm.ai/docs/)
 
 > Handle: `litellm`
