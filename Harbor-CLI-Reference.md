@@ -332,6 +332,19 @@ harbor hf dl -c 10 -m turboderp/TinyLlama-1B-exl2 -b 2.3bpw -s ./hf
 harbor hf dl -c 10 -m TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF:Q2_K -s ./llama.cpp
 ```
 
+### `harbor hf download`
+
+HuggingFace's own download utility. Works great when you want to download things for `tgi`, `aphrodite`, `tabbyapi`, `vllm`, etc.
+
+```bash
+# Download the model to the global HuggingFace cache
+harbor hf download user/repo
+
+# Set the token for private/gated models
+harbor hf token <token>
+harbor hf download user/private-repo
+```
+
 #### `harbor hf find <query>`
 
 A shortcut from the terminal to the HuggingFace model search. It will open the search results in the default browser.

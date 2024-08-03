@@ -494,14 +494,24 @@ PygmalionAI's large-scale inference engine
 - [Official Quantization docs](https://github.com/PygmalionAI/aphrodite-engine/wiki/8.-Quantization)
 - [Supported Model Architectures](https://github.com/PygmalionAI/aphrodite-engine/tree/main/aphrodite/modeling/models)
 
+```bash
+# Open HF Search to find the models
+harbor find gptq
+
+# Download model repo to the global HF cache
+# user/repo format
+harbor hf download infly/INF-34B-Chat-AWQ
+
+# Get/set the model to run
+# in the aphrodite engine
+harbor aphrodite model infly/INF-34B-Chat-AWQ
+```
+
 #### Configuration
 
 - [Official Engine Options docs](https://github.com/PygmalionAI/aphrodite-engine/wiki/3.-Engine-Options)
 
 ```bash
-# Get/set the model to run
-harbor aphrodite model user/repo
-
 # Get/Set the extra arguments for
 # the aphrodite engine
 harbor aphrodite args
