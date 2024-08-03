@@ -1,1 +1,1 @@
-[Home](./Home) | [CLI Reference](./Harbor-CLI-Reference) | [Services](./Services) | [Adding New Service](./Adding-A-New-Service) | [Compatibility](./Compatibility)
+[Home](./1-Home) | [CLI Reference](./Harbor-CLI-Reference) | [Services](./Services) | [Adding New Service](./Adding-A-New-Service) | [Compatibility](./Compatibility)
