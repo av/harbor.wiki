@@ -539,6 +539,41 @@ harbor tabbyapi docs
 ```
 
 
+### `harbor plandex <command>`
+
+> [!TIP]
+> Similarly to the official Plandex CLI, also available with `pdx` alias.
+
+Access Plandex CLI for interactions with the self-hosted Plandex instance.
+
+See the [service guide](https://github.com/av/harbor/wiki/Services#plandex) for some additional details on the Plandex service setup.
+
+```bash
+# Access Plandex own CLI
+harbor pdx --help
+```
+
+Whenever you're running `harbor pdx`, the tool will have access to the current folder as if it was called directly in the terminal.
+
+#### `harbor plandex health`
+
+Pings the Plandex server to check if it's up and running, using the official `/health` endpoint.
+
+```bash
+# Check the Plandex server health
+harbor pdx health # OK
+```
+
+#### `harbor plandex pwd`
+
+Allows you to verify which specific folder will be mounted to the Plandex containers as the workspace.
+
+```bash
+# Show the folder that will be mounted to the Plandex CLI
+# against the current location
+harbor pdx pwd
+```
+
 # Harbor CLI Commands
 
 ### `harbor open <service>`
@@ -629,21 +664,6 @@ harbor --version
 
 Allows working with the harbor configuration via the CLI. Mostly useful for the automation and scripting, as the configuration can also be managed via the `.env` file variables.
 
-```bash
-# Show the current configuration
-harbor config list
-
-# Get a specific configuration value
-# All versions below are equivalent and will return the same value
-harbor config get webui.host.port
-harbor config get webui.host_port
-harbor config get WEBUI_HOST.PORT
-harbor config get webui.HOST_PORT
-
-# Set a new configuration value
-harbor config set webui.host.port 8080
-```
-
 Translating CLI config fields to `.env` file variables:
 
 ```bash
@@ -652,6 +672,40 @@ Translating CLI config fields to `.env` file variables:
 webui.host.port -> HARBOR_WEBUI_HOST_PORT
 webui_host_port -> HARBOR_WEBUI_HOST_PORT
 WEBUI_HOST_PORT -> HARBOR_WEBUI_HOST_PORT
+```
+
+#### `harbor config list`
+
+```bash
+# Show the current configuration
+harbor config list
+```
+
+#### `harbor config get <key>`
+
+```bash
+# Get a specific configuration value
+# All versions below are equivalent and will return the same value
+harbor config get webui.host.port
+harbor config get webui.host_port
+harbor config get WEBUI_HOST.PORT
+harbor config get webui.HOST_PORT
+```
+
+#### `harbor config set <key> <value>`
+
+```bash
+# Set a new configuration value
+harbor config set webui.host.port 8080
+```
+
+#### `harbor config reset`
+
+Resets the current `.env` configuration to its original form, based on the `default.env` file.
+
+```bash
+# You'll be asked to confirm the reset
+harbor config reset
 ```
 
 ### `harbor dive <image>`
@@ -664,3 +718,15 @@ Might be integrated with service handles in the future.
 # Dive into the latest image of the webui service
 harbor dive ghcr.io/open-webui/open-webui
 ```
+
+### `harbor update`
+
+Pulls the latest version of the Harbor script from the repository.
+
+```bash
+# Pull the latest version of the Harbor script
+harbor update
+```
+
+> [!NOTE]
+> Updates implementation is likely to change in the future Harbor versions.
