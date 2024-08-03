@@ -631,6 +631,16 @@ harbor tgi args '--rope-factor 4.0'
 
 #### CLI tools
 
+You can run `text-generation-inference` CLIs with `harbor run`:
+
+```bash
+# Prints server help
+harbor run tgi --help
+
+# Launch a shell and explore on your own
+harbor shell tgi
+```
+
 When `tgi` service is running, you can access embedded tools via `exec`:
 
 ```bash
