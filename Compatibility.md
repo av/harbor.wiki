@@ -46,3 +46,41 @@ When LiteLLM is stuck at the setup phase, WebUI won't load any of the proxied mo
 #### Workaround
 
 Restart the service a few times until it starts successfully.
+
+## WebUI - Missing models in the list
+
+WebUI v0.3.11 fails to load models from OpenAI-compatible endpoints when the API key is specified as an empty string (or missing).
+
+Example configuration that'll not work:
+
+```json
+{
+  "openai": {
+		"api_base_urls": [
+			"http://mistralrs:8021/v1"
+		],
+		"api_keys": [
+			""
+		],
+		"enabled": true
+	}
+}
+```
+
+#### Workaround
+
+Setup the endpoint to use an actual API key or a fake API key if supported by the service.
+
+```json
+{
+  "openai": {
+		"api_base_urls": [
+			"http://mistralrs:8021/v1"
+		],
+		"api_keys": [
+			"sk-mistralrs"
+		],
+		"enabled": true
+	}
+}
+```
