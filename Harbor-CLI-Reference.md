@@ -677,8 +677,7 @@ harbor mistralrs isq Q2K
 
 ### `harbor opint <command>`
 
-Configure and run Open Interpreter CLI.
-
+Configure and run Open Interpreter CLI. (Almost) everything except the commands specified below is passed to the original `interpreter` CLI.
 
 #### `harbor opint model`
 
