@@ -582,6 +582,98 @@ Allows you to verify which specific folder will be mounted to the Plandex contai
 harbor pdx pwd
 ```
 
+### `harbor mistralrs <command>`
+
+A CLI to manage the `mistralrs` service.
+
+Everything except the commands specified below is passed to the original `mistralrs-server` CLI.
+
+#### `harbor mistralrs health`
+
+Pings the MistralRS server to check if it's up and running, using the official `/health` endpoint.
+
+```bash
+# Check the MistralRS server health
+harbor mistralrs health # OK
+```
+
+#### `harbor mistralrs docs`
+
+Open official service docs in the default browser (when the service is running).
+
+```bash
+# Open MistralRS docs in the browser
+harbor mistralrs docs
+```
+
+#### `harbor mistralrs model`
+
+Get/Set the model currently configured to run. See a more detailed guide in the [`mistralrs` service guide](./Services.md#mistralrs).
+
+```bash
+# Show the model currently configured to run
+harbor mistralrs model
+
+# Set a new model to run via a repository specifier
+# For "plain" models:
+harbor mistralrs model user/repo
+# For "gguf" models:
+harbor mistralrs model "container/folder -f model.gguf"
+# See the guide above for a more detailed overview
+```
+
+#### `harbor mistralrs args`
+
+Manage extra arguments to pass to the `mistralrs` engine. See the full list with `harbor mistralrs --help`.
+
+```bash
+# Show the current arguments
+harbor mistralrs args
+
+# Set new arguments
+harbor mistralrs args "--no-paged-attn --throughput"
+# Reset the arguments to the default
+harbor mistralrs args ""
+```
+
+#### `harbor mistralrs type`
+
+Get/Set the model type currently configured to run.
+
+```bash
+# Show the model type currently configured to run
+harbor mistralrs type
+
+# Set a new model type to run
+harbor mistralrs type gguf
+harbor mistralrs type plain
+# See the service guide for setup on both
+```
+
+#### `harbor mistralrs arch`
+
+For `plain` type, allows to set the architecture of the model. See the [official reference](https://github.com/EricLBuehler/mistral.rs?tab=readme-ov-file#architecture-for-plain-models).
+
+```bash
+# Show the model architecture currently configured to run
+harbor mistralrs arch
+
+# Set a new model architecture to run
+harbor mistralrs arch mistral
+harbor mistralrs arch gemma2
+```
+
+#### `harbor mistralrs isq`
+
+For `plain` type, allows to set the [in situ quantization](https://github.com/EricLBuehler/mistral.rs/blob/master/docs/ISQ.md).
+
+```bash
+# Show the ISQ status currently configured to run
+harbor mistralrs isq
+
+# Set a new ISQ status to run
+harbor mistralrs isq Q2K
+```
 # Harbor CLI Commands
 
 ### `harbor open <service>`
