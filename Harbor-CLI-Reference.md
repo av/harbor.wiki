@@ -675,6 +675,75 @@ harbor mistralrs isq
 harbor mistralrs isq Q2K
 ```
 
+### `harbor opint <command>`
+
+Configure and run Open Interpreter CLI.
+
+
+#### `harbor opint model`
+
+Get/Set the model currently configured to run.
+
+```bash
+# Show the model currently configured to run
+harbor opint model
+
+# Set a new model to run
+# must match the "id" of a model of a backend
+# that'll be used to serve interpreter requests
+harbor opint model <model>
+
+# For example, for ollama
+harbor opint model codestral
+```
+
+#### `harbor opint args`
+
+Manage extra arguments to pass to the Open Interpreter engine.
+
+```bash
+# Show the current arguments
+harbor opint args
+
+# Set new arguments
+harbor opint args "--no-paged-attn --throughput"
+```
+
+#### `harbor opint cmd`
+
+Overrides the whole command that will be run in the Open Interpreter container. Useful for running something completely custom.
+
+> [!WARN]
+> Resets "model" and "args" to empty strings.
+
+```bash
+# Set the command to run in the Open Interpreter container
+harbor opint cmd "--profile agentic_code_expert.py"
+```
+
+#### `harbor opint pwd`
+
+Prints the directory that will be mounted to the Open Interpreter container as the workspace.
+
+```bash
+# Show the folder that will be mounted
+# to the Open Interpreter CLI
+harbor opint pwd
+```
+
+#### `harbor opint profiles`
+
+> Alias: `harbor opint --profiles`
+> Alias: `harbor opint -p`
+
+Works identically (hopefully) to the `interpreter --profiles` - open the directory storing custom profiles for the Open Interpreter.
+
+#### `harbor opint --os`
+
+OS Mode is not supported as there's no established way to have full OS host control from within a container.
+
+
+
 # Harbor CLI Commands
 
 ### `harbor open <service>`

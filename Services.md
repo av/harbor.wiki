@@ -1057,6 +1057,10 @@ harbor opint profiles
 # setting the profile
 harbor opint model ""
 harbor opint args --profile <name>
+
+# [Alternative] Set via opint.cmd config
+# Note, it resets .model and .args
+harbor opint cmd --profile <name>
 ```
 
 ##### Ollama
