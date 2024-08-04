@@ -2,6 +2,8 @@
 
 ### `harbor up <services>`
 
+> Alias: `harbor u`
+
 Starts selected services. See the list of available services here. Run `harbor defaults` to see the default list
 of services that will be started. When starting additional services, you might need to `harbor down` first, so that all the services can pick updated configuration. API-only services can be started without stopping the main stack.
 
@@ -26,6 +28,8 @@ harbor config set services.default 'webui ollama searxng'
 
 ### `harbor down`
 
+> Alias: `harbor d`
+
 Stops all currently running services.
 
 ```bash
@@ -37,6 +41,8 @@ harbor down --remove-orphans
 ```
 
 ### `harbor restart <services>`
+
+> Alias: `harbor r`
 
 Restarts Harbor stack. Very useful for adjusting the configuration on the fly.
 
@@ -87,6 +93,8 @@ harbor ps
 ```
 
 ### `harbor logs`
+
+> Alias: `harbor l`
 
 Proxy to `docker-compose logs` command. Starts tailing logs for all or selected services.
 
@@ -604,13 +612,55 @@ Prints the URL of the service to the terminal.
 harbor url llamacpp
 ```
 
-### `harbor ln`
+### `harbor link`
 
-Creates a symlink to the `harbor.sh` script in the `~/bin` directory. This allows you to run the script from any directory.
+> Alias: `harbor ln`
+
+Creates a symlink to the `harbor.sh` script in the user's home bin directory. This allows you to run the script from any directory.
 
 ```bash
-# Puts the script in the ~/bin directory
+# Puts the script in the bin directory
 harbor ln
+```
+
+If you're me and have to run `harbor` hundreds of times a day, `ln` comes with a `--short` option.
+
+```bash
+# Also links the short alias
+harbor ln --short
+```
+
+#### Configuration
+
+You can adjust where harbor is linked and the names for the symlinks:
+```bash
+# Assuming it's not linked yet
+
+# See the defaults
+./harbor.sh config get cli.path
+./harbor.sh config get cli.name
+./harbor.sh config get cli.short
+
+# Customize
+./harbor.sh config set cli.path ~/bin
+./harbor.sh config set cli.name ai
+./harbor.sh config set cli.short ai
+
+# Link
+./harbor.sh ln --short
+
+# Use
+ai up
+ai down
+```
+
+### `harbor unlink`
+
+An antipode to `harbor link`. Removes previously added symlinks. Note that this uses _current_ links configuration, so if it was changed since the link was added, it might not work as expected.
+
+```bash
+# Removes the symlink(s)
+harbor unlink
 ```
 
 ### `harbor defaults`
