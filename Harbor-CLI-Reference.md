@@ -828,6 +828,8 @@ The command will print the URL of the tunnel as well as the QR code for it.
 
 ### `harbor tunnels`
 
+![tunnels diagram screenshot (nothing important)](./tunnels.png)
+
 Let's say that you are absolutely certain that you want a tunnel to be available all the time you run Harbor. You can set up a list of services that will be tunneled automatically.
 
 ```bash
