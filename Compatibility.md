@@ -21,6 +21,10 @@ Gemma 2 models lack a system prompt.
 
 When WebRAG is enabled, Open WebUI will send requests to the respective backend that will use the system role (for RAG). Such requests will fail with Gemma 2 (or other models without system prompt support) when running against VLLM.
 
+### `cmdh`
+
+`cmdh` needs a system prompt to outline the task.
+
 #### Workaround
 
 Unfortunately - switch to another model. Alternatively, disable WebRAG.
