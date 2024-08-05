@@ -773,6 +773,26 @@ Prints the URL of the service to the terminal.
 harbor url llamacpp
 ```
 
+### `harbor qr <service>`
+
+Generates a QR code for the service URL and prints it in the terminal.
+
+```bash
+# This service will open by default
+harbor config get ui.main
+
+# Generate a QR code for default UI
+harbor qr
+
+# Generate a QR code for a specific service
+# Makes little sense for non-UI services.
+harbor qr ollama
+```
+
+#### Example
+
+![Example QR code in the terminal](./qr.png)
+
 ### `harbor link`
 
 > Alias: `harbor ln`
