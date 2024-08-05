@@ -773,6 +773,21 @@ Prints the URL of the service to the terminal.
 harbor url llamacpp
 ```
 
+Harbor will try to determine multiple additional URLs for the service:
+```bash
+# URL on local host
+harbor url ollama
+
+# URL on LAN
+harbor url --lan ollama
+harbor url --addressable ollama
+harbor url --a ollama
+
+# URL on Docker's intranet
+harbor url -i ollama
+harbor url --internal ollama
+```
+
 ### `harbor qr <service>`
 
 Generates a QR code for the service URL and prints it in the terminal.
@@ -792,6 +807,56 @@ harbor qr ollama
 #### Example
 
 ![Example QR code in the terminal](./qr.png)
+
+### `harbor tunnel <service>`
+
+Opens a `cloudflared` tunnel to the local instance of the service. Useful for sharing the service with others or accessing it from a remote location.
+
+> [!WARN]
+> Exposing your services to the internet is dangerous. Be safe!
+> It's a bad idea to expose a service without any authentication whatsoever.
+
+```bash
+# Open a tunnel to the default UI service
+harbor tunnel
+
+# Open a tunnel to a specific service
+harbor tunnel ollama
+```
+
+The command will print the URL of the tunnel as well as the QR code for it.
+
+### `harbor tunnels`
+
+Let's say that you are absolutely certain that you want a tunnel to be available all the time you run Harbor. You can set up a list of services that will be tunneled automatically.
+
+```bash
+# See list config docs
+harbor tunnels --help
+
+# Show the current list of services
+harbor tunnels
+harbor tunnels ls
+
+# Add a new service to the list
+harbor tunnels add ollama
+
+# Remove a service from the list
+harbor tunnels rm ollama
+# Remove by index (zero-based)
+harbor tunnels rm 0
+
+# Remove all services from the list
+harbor tunnels rm
+harbor tunnels clear
+```
+
+You can also edit this setting directly in the `.env`:
+```bash
+HARBOR_SERVICES_TUNNELS="webui"
+```
+
+Whenever a `harbor up` is run - these tunnels will be established, Harbor will print their URLs as well as QR codes in the terminal.
 
 ### `harbor link`
 
