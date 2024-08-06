@@ -448,6 +448,8 @@ An OAI compatible exllamav2 API that's both lightweight and fast
 
 - Supports same set of models as exllamav2
 
+##### HuggingFaceDownloader
+
 ```bash
 # Quickly lookup models
 harbor hf find exl2
@@ -460,6 +462,20 @@ harbor hf token <your-token>
 # You can then use model specifier
 harbor tabbyapi model Annuvin/gemma-2-2b-it-abliterated-4.0bpw-exl2
 ```
+
+##### Native HF CLI
+
+```bash
+# Download with a model specifier
+harbor hf download ChenMnZ/Mistral-Large-Instruct-2407-EfficientQAT-w2g64-GPTQ
+
+# Grab actual name for the folder
+harbor hf scan-cache | grep ChenMnZ
+
+# Set the model to run
+harbor config set /hub/models--ChenMnZ--Mistral-Large-Instruct-2407-EfficientQAT-w2g64-GPTQ/snapshots/f46105941fa36d2663f77f11840c2f49a69d6681/
+```
+
 #### Starting
 
 TabbyAPI exposes an OpenAI-compatible API and can be used with related services directly.

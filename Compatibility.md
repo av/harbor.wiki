@@ -88,3 +88,15 @@ Setup the endpoint to use an actual API key or a fake API key if supported by th
 	}
 }
 ```
+
+## Exllama2 - GPTQ
+
+Exllama2 (and related engines - Aphrodite engine, TabbyAPI, etc) only support GPTQ in 4-bits. You can detect this problem when running, for example, a 2-bit GPTQ model and seeing logs like these:
+
+```bash
+RuntimeError: q_weight and gptq_qzeros have incompatible shapes
+```
+
+#### Workaround
+
+Switch to a 4-bit GPTQ model if possible. Otherwise, switch to another inference backend.
