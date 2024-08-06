@@ -19,12 +19,21 @@ harbor up searxng
 harbor up webui ollama searxng llamacpp tts tgi lmdeploy litellm
 ```
 
-You can configure default set of services using the `harbor config` command.
+You can configure default set of services using the `harbor defaults` command.
 
 ```bash
-# `harbor up` will start these services by default from now on
-harbor config set services.default 'webui ollama searxng'
+harbor defaults --help
+# Show the current default services
+harbor defaults
+# Add a new default service
+harbor defaults add tts
+# Remove a default service
+harbor defaults rm tts
+# Remove by index (zero-based)
+harbor defaults rm 0
 ```
+
+You can also manage default service via a config property `services.default` or via `.env` `HARBOR_SERVICES_DEFAULT` variable.
 
 ### `harbor down`
 
@@ -1028,3 +1037,38 @@ harbor update
 
 > [!NOTE]
 > Updates implementation is likely to change in the future Harbor versions.
+
+### `harbor how`
+
+> [!NOTE]
+> Harbor needs to be running with `ollama` backend to use the `how` command.
+
+Harbor can actually tell you how to do things. It's _a bit_ of a gimmick, but it's also surprisingly useful and fun.
+
+```bash
+# Ok, I'm cheesing a bit here, this is one of the examples
+$ harbor how to ping a service from another service?
+✔ Retrieving command... to ping a service from another service?
+desired command: harbor exec webui curl $(harbor url -i ollama)
+assistant message: The command 'harbor exec webui curl $(harbor url -i ollama)' will ping the Ollama service from within the WebUI service's container. This can be useful for checking network connectivity or testing service communication.
+
+# But this is for real
+$ harbor how to filter webui error logs with grep?
+✔ Retrieving command... to filter webui error logs with grep?
+setup commands: [ harbor logs webui -f ]
+desired command: harbor logs webui | grep error
+assistant message: You can filter webui error logs with grep like this. Note: the '-f' option is for follow and will start tailing new logs after current ones.
+
+# And this is a bit of a joke
+$ harbor how to make a sandwich?
+✔ Retrieving command... to make a sandwich?
+desired command: None (harbor is a CLI for managing LLM services, not making sandwiches)
+assistant message: Harbor is specifically designed to manage and run Large Language Model services, not make physical objects like sandwiches. If you're hungry, consider opening your fridge or cooking an actual meal!
+
+# And this is surprisingly useful
+$ harbor how to run a command in the ollama container?
+✔ Retrieving command... to run a command in the ollama container?
+setup commands: [ docker exec -it ollama bash ]
+desired command: harbor exec ollama <command>
+assistant message: You can run any command in the running Ollama container. Make sure that command is valid and doesn't try to modify the container's state, because it might affect the behavior of Harbor services.
+```
