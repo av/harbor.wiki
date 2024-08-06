@@ -100,3 +100,15 @@ RuntimeError: q_weight and gptq_qzeros have incompatible shapes
 #### Workaround
 
 Switch to a 4-bit GPTQ model if possible. Otherwise, switch to another inference backend.
+
+## vLLM - Out of workspace memory in AlignedAlloactor
+
+This is an error between vLLM and FlashInfer attention backend.
+
+#### Workaround
+
+Ensure you're running the latest vLLM version.
+
+```bash
+harbor pull vllm
+```

@@ -401,6 +401,9 @@ harbor up vllm litellm
 You can configure specific portions of vllm via Harbor CLI:
 
 ```bash
+# See original CLI help
+harbor run vllm --help
+
 # Get/Set the extra arguments
 harbor vllm args
 harbor vllm args '--dtype bfloat16 --code-revision 3.5'
