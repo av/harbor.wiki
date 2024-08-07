@@ -305,12 +305,21 @@ You can find GGUF models to run on Huggingface [here](https://huggingface.co/mod
 # Quick lookup for the models
 harbof hf find gguf
 
-# Set the model to run
+# 1. Using HF CLI and Hub cache - user/repo format
+# Download the model
+harbor hf download av-codes/Trinity-2-Codestral-22B-Q4_K_M-GGUF
+# Find the file
+harbor find Trinity-2-Codestral-22B-Q4_K_M-GGUF
+# Set the GGUF to llama.cpp
+# Path is relative to llamacpp container
+harbor llamacpp model /app/models/hub/models--av-codes--Trinity-2-Codestral-22B-Q4_K_M-GGUF/snapshots/c0a1f7283809423d193025e92eec6f287425ed59/trinity-2-codestral-22b-q4_k_m.gguf
+
+# 2. With llama.cpp own cache:
+# - Use a full URL of the gguf file
+
+# Set the model to run - llama.cpp will also download it from the hub
 # Config accepts a full URL (from Browser address bar)
 harbor llamacpp model https://huggingface.co/user/repo/file.gguf
-
-# Alternatively, use `config` command directly
-harbor config set llamacpp.model https://huggingface.co/user/repo/file.gguf
 ```
 
 > [!NOTE]
@@ -323,6 +332,9 @@ Downloaded models are stored in the global `llama.cpp` cache on your local machi
 You can provide additional arguments to the `llama.cpp` CLI via the `LLAMACPP_EXTRA_ARGS`. It can be set either with Harbor CLI or in the `.env` file.
 
 ```bash
+# See llama.cpp server args
+harbor run llamacpp --server --help
+
 # Set the extra arguments
 harbor llamacpp args '--max-tokens 1024 -ngl 100'
 
@@ -1381,10 +1393,9 @@ harbor cmdh model codestral
 # Note the casing - required by library
 harbor cmdh host OpenAI
 
-# Configure your OpenAI Key and URL
-harbor openai keys ls
-harbor openai keys add <key>
-harbor openai urls add <url>
+# Point cmdh to OpenAI API
+harbor cmdh key <key>
+harbor cmdh url <url>
 
 # Set the model to run
 harbor cmdh model gpt-3.5-turbo
