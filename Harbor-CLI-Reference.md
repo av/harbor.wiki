@@ -398,6 +398,10 @@ harbor vllm model user/repo
 Manage extra arguments to pass to the `vllm` engine.
 
 ```bash
+# See the list of arguments in
+# the official CLI
+harbor run vllm --help
+
 # Show the current arguments
 harbor vllm args
 
