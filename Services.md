@@ -922,8 +922,6 @@ Then, Web Llama generates a final response based on the Web RAG.
 
 Neat!
 
-
-
 #### Configuration
 
 Unfortunately, there's no direct way to configure Dify via Harbor CLI. So, all the configuration should be done via Dify UI.
@@ -955,7 +953,6 @@ Dify can use SearXNG in a similar way to what Open WebUI does, however you can b
 [Dify + SearXNG](https://docs.dify.ai/guides/tools)
 
 
-
 ```bash
 # SearXNG should be running to be
 # available for Dify
@@ -970,11 +967,32 @@ harbor open dify
 
 ![dify-searxng](./dify-searxng.png)
 
-
 #### Integration
 
-Once you've configured one or more interesting workflows - they can be integrated back with the rest of harbor via [dify2openai](https://github.com/fatwang2/dify2openai) (not yet integrated).
+Once you've configured one or more interesting workflows - they can be integrated back with the rest of the Harbor via an OpenAI-compatible (-ish) API.
 
+Harbor runs an custom `dify-openai` proxy that can translate requests from OpenAI API to Dify API.
+
+In order to use it, for example:
+- Configure the Workflow/Agent/Chatbot in Dify
+- Create the API key for your workflow, copy it
+- Point Dify OpenAI proxy to the workflow
+
+```bash
+harbor config set dify.openai.workflow <workflow-key>
+
+# Remember to restart the stack
+harbor restart dify webui
+```
+
+Done!
+
+Here's a cool example based on the sample workflows from above:
+
+![dify-webui](./dify-webui.png)
+
+- WebUI uses Dify "Web Llama" workflow as a chat backend
+- Dify runs the whole workflow as outlined in the "Starting" section of this guide
 
 
 ---
