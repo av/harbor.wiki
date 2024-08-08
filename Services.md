@@ -1408,7 +1408,7 @@ harbor cmdh model gpt-3.5-turbo
 
 <div align="center">
 
-<img src="./images/fabric-logo-gif.gif" alt="fabriclogo" width="400" height="400"/>
+<img src="https://github.com/danielmiessler/fabric/blob/main/images/fabric-logo-gif.gif" alt="fabriclogo" width="400" height="400"/>
 
 ![Static Badge](https://img.shields.io/badge/mission-human_flourishing_via_AI_augmentation-purple)
 <br />
