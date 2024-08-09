@@ -823,6 +823,8 @@ harbor qr ollama
 
 ### `harbor tunnel <service>`
 
+> Alias: `harbor t`
+
 Opens a `cloudflared` tunnel to the local instance of the service. Useful for sharing the service with others or accessing it from a remote location.
 
 > [!WARN]
@@ -835,6 +837,12 @@ harbor tunnel
 
 # Open a tunnel to a specific service
 harbor tunnel ollama
+
+# Stop all running tunnels
+harbor tunnel down
+harbor tunnel stop
+harbor t s
+harbor t d
 ```
 
 The command will print the URL of the tunnel as well as the QR code for it.
@@ -862,8 +870,15 @@ harbor tunnels rm ollama
 harbor tunnels rm 0
 
 # Remove all services from the list
+# Don't confuse with stopping the tunnels (see above)
 harbor tunnels rm
 harbor tunnels clear
+
+# Stop all running tunnels
+harbor tunnel down
+harbor tunnel stop
+harbor t s
+harbor t d
 ```
 
 You can also edit this setting directly in the `.env`:
