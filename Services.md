@@ -879,7 +879,7 @@ WIP
 
 ---
 
-### [AirLLM]()
+### [AirLLM](https://github.com/lyogavin/airllm/tree/main)
 
 > Handle: `airllm`
 > URL: [http://localhost:33981](http://localhost:33981)
