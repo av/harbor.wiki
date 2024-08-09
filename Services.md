@@ -1458,6 +1458,9 @@ Ufortunately not supported, `fabric` doesn't allow configuring of the base URLs,
 
 #### Usage
 
+> [!INFO]
+> Note, during testing, `fabric` didn't seem to work with large contexts with ollama, so be cautious about the input size.
+
 `fabric` is essentially a CLI for a library of very useful and diverse prompts to accomplish all kinds of tasks. Harbor supports the default pipe pattern when working with a CLI. Here are a few examples:
 
 ```bash
