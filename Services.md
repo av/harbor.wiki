@@ -719,6 +719,8 @@ You can find more detailed documentation about `openedai-speech` configuration i
 > Handle: `parler`
 > URL: [http://localhost:33971](http://localhost:33971)
 
+![Parler logo](https://huggingface.co/datasets/parler-tts/images/resolve/main/thumbnail.png)
+
 Parler-TTS is a lightweight text-to-speech (TTS) model that can generate high-quality, natural sounding speech in the style of a given speaker (gender, pitch, speaking style, etc).
 
 #### Starting
