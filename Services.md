@@ -1864,6 +1864,9 @@ harbor down
 # "ollama" specifier is not needed if ollama
 # is one of the default services
 harbor up ollama
+# Will use Ollama config now, ensure to point
+# it to the correct model!
+harbor aider
 ```
 
 You can configure aider in Harbor via:
