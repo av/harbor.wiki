@@ -1855,6 +1855,8 @@ harbor ls -a # webui vllm
 # Set a new model for aider as the model that
 # vllm is currently using
 harbor aider model $(harbor vllm model)
+# Or set a specific model
+harbor aider model "microsoft/Phi-3-mini-4k-instruct"
 
 # Will use vLLM model
 harbor aider
