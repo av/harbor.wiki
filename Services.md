@@ -1778,7 +1778,7 @@ TextGrad is a powerful framework building automatic ``differentiation'' via text
 
 ```bash
 # [Optional] pre-build if needed
-harobr build tinygrad
+harobr build textgrad
 
 # Start the service
 harbor up textgrad
