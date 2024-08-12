@@ -1854,7 +1854,7 @@ harbor ls -a # webui vllm
 
 # Set a new model for aider as the model that
 # vllm is currently using
-harbor config set aider.model $(harbor config get vllm.model)
+harbor aider model $(harbor vllm model)
 
 # Will use vLLM model
 harbor aider
