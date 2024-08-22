@@ -263,6 +263,11 @@ harbor ollama version
 
 You can specify Ollama's environment variables (run `harbor ollama serve --help` for reference) in the `.env` and `docker-compose.ollama.yml` files.
 
+```bash
+# Configure ollama version, accepts a docker tag
+harbor config set ollama.version 0.3.7-rc5-rocm
+```
+
 #### API
 
 Retreive the endpoint for `ollama` service with:

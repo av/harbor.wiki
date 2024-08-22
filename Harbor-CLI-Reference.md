@@ -236,6 +236,9 @@ harbor ollama list
 
 # See for more commands
 harbor ollama --help
+
+# Configure ollama version, accepts a docker tag
+harbor config set ollama.version 0.3.7-rc5-rocm
 ```
 
 ### `harbor llamacpp <command>`
