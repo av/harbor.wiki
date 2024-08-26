@@ -397,13 +397,7 @@ harbor hf token <your-token>
 harbor up vllm
 ```
 
-vLLMs OpenAI API is not fully complete, so preferred way is to run it behind the `litellm` service:
-
-```bash
-# Litellm is automatically
-# configured to point to vllm
-harbor up vllm litellm
-```
+Models served by vLLM should be available in the Open WebUI by default.
 
 #### Configuration
 
@@ -424,6 +418,11 @@ harbor vllm args '--dtype bfloat16 --code-revision 3.5'
 harbor vllm attention ROCM_FLASH
 
 harbor config set vllm.host.port 4090
+
+# Get/set desired vLLM version
+harbor vllm version # v0.5.3
+# Command accepts a docker tag
+harbor vllm version latest
 ```
 
 You can specify more options directly via the `.env` file.
