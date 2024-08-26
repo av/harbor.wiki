@@ -428,6 +428,18 @@ harbor vllm attention 'ROCM_FLASH'
 
 Runs CLI tasks specific to managing `webui` service.
 
+#### `harbor webui version`
+
+Get/set current version of the WebUI. Accepts a docker tag from the [GHCR registry](https://github.com/open-webui/open-webui/pkgs/container/open-webui)
+
+```bash
+# Show the current version
+harbor webui version
+
+# Set a new version
+harbor webui version dev-cuda
+```
+
 #### `harbor webui secret <secret>`
 
 Get/Set the secret JWT key for the webui service. Allows Open WebUI JWT tokens to remain valid between Harbor restarts.

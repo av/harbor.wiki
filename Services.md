@@ -41,10 +41,23 @@ See [`harbor defaults`](./Harbor-CLI-Reference.md#harbor-defaults) on managing d
 #### Configuration
 
 You can configure Open WebUI in three ways:
-- Via WebUI itself: changes are saved in the `webui/config.json` file
-- Via the `webui/config.json` file: changes are applied after restarting the Harbor
+- Via WebUI itself: changes are saved in the `webui/config.json` file, Harbor may override them on restart
+  - Copy config changes to the `webui/configs/config.override.json` in order to persist them over Harbor's default config
 - Via [environment variables](https://docs.openwebui.com/getting-started/env-configuration/): changes are applied after restarting the Harbor
 
+```bash
+# Override the WebUI image version
+harbor webui version dev-cuda
+
+# Override WebUI default name
+harbor webui name "Jarvis"
+
+# Specify custom secret for JWT tokens
+harbor webui secret sk-203948
+
+# Set to DEBUG for more visibility
+harbor webui log DEBUG
+```
 
 ---
 
