@@ -1037,6 +1037,17 @@ Resets the current `.env` configuration to its original form, based on the `defa
 harbor config reset
 ```
 
+#### `harbor config update`
+
+Will merge `default.env` with the current local `.env` in order to add new configuration options. Typically used after updating Harbor when new variables are added. Most likely, you won't need to run this manually, as it's done automatically after `harbor update`.
+
+This process won't overwrite user-defined variables, only add new ones.
+
+```bash
+# Merge the default.env with the current .env
+harbor config update
+```
+
 ### `harbor dive <image>`
 
 Launched a Docker container with the [Dive CLI](https://github.com/wagoodman/dive) to inspect the given image layers and sizes.
