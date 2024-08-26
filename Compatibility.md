@@ -89,6 +89,15 @@ Setup the endpoint to use an actual API key or a fake API key if supported by th
 }
 ```
 
+## WebUI - Same audio after audio config change
+
+`webui` has a built-in cache for tts. It's sometimes used at a sentence level, so after changing the audio model, generating audio for a previously seen sentence will result in the same audio.
+
+#### Workaround
+
+Use a new sentence for testing audio config changes. For example by re-generating the model response.
+
+
 ## Exllama2 - GPTQ
 
 Exllama2 (and related engines - Aphrodite engine, TabbyAPI, etc) only support GPTQ in 4-bits. You can detect this problem when running, for example, a 2-bit GPTQ model and seeing logs like these:
@@ -111,4 +120,42 @@ Ensure you're running the latest vLLM version.
 
 ```bash
 harbor pull vllm
+```
+
+## TTS - xtts-v2
+
+### `webui`
+
+`openedai-speech` only starts downloading the `xtts-v2` model when the first generation request is made, not on startup. There are no logs or indication on download progress.
+
+#### Workaround
+
+Here're sample logs/steps when the `xtts-v2` is not downloaded yet:
+
+```bash
+# Initial startup, xtts-v2 isn't downloaded yet
+harbor.tts  | First startup may download 2GB of speech models. Please wait.
+harbor.tts  | INFO:     Started server process [27]
+harbor.tts  | INFO:     Waiting for application startup.
+harbor.tts  | INFO:     Application startup complete.
+harbor.tts  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+harbor.tts  | INFO:     192.168.64.3:40698 - "POST /v1/audio/speech HTTP/1.1" 200 OK
+
+# 1. Configure Open WebUI to use tts-1-hd
+# 2. Generate speech from some uncached text
+# 3. openedai-speech will log this:
+harbor.tts  | 2024-08-26 08:51:44.737 | INFO     | __main__:__init__:59 - Loading model xtts to cuda
+# ... Takes some time to download the model
+
+# Check the folder size to see download progress
+# voices/tts/tts_models--multilingual--multi-dataset--xtts
+du -h $(harbor home)/tts
+
+# Sample output when download is complete
+user@os:~/code/harbor$ ▼ du -h $(harbor home)/tts
+12K	/home/user/code/harbor/tts/config
+1.8G	/home/user/code/harbor/tts/voices/tts/tts_models--multilingual--multi-dataset--xtts
+1.8G	/home/user/code/harbor/tts/voices/tts
+1.9G	/home/user/code/harbor/tts/voices
+1.9G	/home/user/code/harbor/tts
 ```
