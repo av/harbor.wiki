@@ -23,13 +23,13 @@ harbor defaults
 # webui
 # ollama
 
-harbor cmd
+harbor cmd -h # -h - human readable output
 # docker compose
-# -f /home/user/code/harbor/compose.yml
-# -f /home/user/code/harbor/compose.ollama.nvidia.yml
-# -f /home/user/code/harbor/compose.ollama.yml
-# -f /home/user/code/harbor/compose.webui.yml
-# -f /home/user/code/harbor/compose.x.webui.ollama.yml
+#  - compose.yml
+#  - compose.ollama.yml
+#  - compose.webui.yml
+#  - compose.x.ollama.nvidia.yml
+#  - compose.x.ollama.webui.yml
 ```
 
 Let's review the rules that made these files to be included.
@@ -43,7 +43,7 @@ File name uses `OR` for default segment matching:
 # langfuse or postgres handles are mentioned
 compose.litellm.langfuse.postgres.yml
 
-# All of these would match
+# Will be included for any of below launches
 harbor up litellm
 harbor up langfuse
 harbor up postgres
@@ -53,7 +53,7 @@ It allows to create setups where, for example, multiple backends are all using t
 
 #### Cross-service file
 
-When there's an `.x.` in the file name, all mentioned handles are required to be present:
+When there's an `.x.` in the file name, all mentioned handles are required to be present, effectively making it an `AND` rule:
 
 ```bash
 # Will only match when both litellm and langfuse
@@ -66,9 +66,10 @@ harbor up litellm langfuse
 # No match
 harbor up litellm
 harbor up langfuse
+harbor up tts
 ```
 
-This allows implementing cases where one services has a direct impact on configuration of another.
+This allows implementing cases where one services has a direct impact on configuration of another. For example, configuring something in Open WebUI when SearxNG is running.
 
 #### Environment-specific files
 
@@ -89,7 +90,12 @@ Default services are picked from the config and are always included. They can be
 harbor config list | grep SERVICES_DEFAULT
 # SERVICES_DEFAULT="webui ollama"
 
-# Via CLI
+# CRUD for defaults
+harbor defaults ls
+harbor defaults add tts
+harbor defaults rm webui
+
+# Using "harbor config"
 harbor config get services.default
 # webui ollama
 ```
@@ -113,11 +119,16 @@ harbor cmd
 
 # See sections above to learn why these
 # files are included
-harbor cmd tts
-# -f tts.yml
-# -f webui.yml
-# -f ollama.yml
-# -f x.webui.tts.yml
+harbor cmd tts -h
+# docker compose
+#  - compose.yml
+#  - compose.ollama.yml
+#  - compose.tts.yml
+#  - compose.webui.yml
+#  - compose.x.ollama.nvidia.yml
+#  - compose.x.tts.nvidia.yml
+#  - compose.x.webui.ollama.yml
+#  - compose.x.webui.tts.yml
 ```
 
 `webui.yml` comes with a default `config.json` file, that's used by the WebUI. `x.webui.tts.yml` mounts additional file to the container - `config.tts.json`, a subset of `webui`'s own configuration.
