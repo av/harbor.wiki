@@ -25,6 +25,10 @@ When WebRAG is enabled, Open WebUI will send requests to the respective backend 
 
 `cmdh` needs a system prompt to outline the task.
 
+### `chatui`
+
+HuggingFace ChatUI uses system prompt for chat title generation.
+
 #### Workaround
 
 Unfortunately - switch to another model. Alternatively, disable WebRAG.

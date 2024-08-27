@@ -105,12 +105,17 @@ If you want to make LibreChat your default UI, please see the information below:
 ```bash
 # Replace the default webui with librechat
 # afterwards, you can just run `harbor up`
-harbor defaults ollama librechat
+harbor defaults rm webui
+harbor defaults add librechat
+
 # You'll also want to set librechat as a main UI
 harbor config set ui.main librechat
-# That'll allow you to open the LibreChat
+
+# That'll allow you to open the librechat
 # directly with
 harbor open
+harbor qr
+harbor tunnel
 ```
 
 #### Configuration
@@ -120,6 +125,86 @@ LibreChat comes with a lot of features and settings that can be adjusted to your
 - [Official Configuration reference](https://www.librechat.ai/docs/configuration)
 - [./librechat/librechat.yml](../blob/main/librechat/librechat.yml) - main configuration file
 - [./librechat/.env](../blob/main/librechat/.env) - service-specific environment variables
+
+---
+
+### [HuggingFace ChatUI](https://github.com/huggingface/chat-ui)
+
+> Handle: `chatui`
+> URL: [http://localhost:34021](http://localhost:34021)
+
+**Find the docs at [hf.co/docs/chat-ui](https://huggingface.co/docs/chat-ui/index).**
+
+![Chat UI repository thumbnail](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/chatui-websearch.png)
+
+A chat interface using open source models, eg OpenAssistant or Llama. It is a SvelteKit app and it powers the [HuggingChat app on hf.co/chat](https://huggingface.co/chat).
+
+#### Starting
+
+```bash
+# [Optional] pre-pull the images
+# (otherwise will be pulled on start)
+harbor pull chatui
+
+# Start the service
+harbor up chatui
+```
+
+Harbor will automatically use SearxNG for Web Search feature in ChatUI if started together
+
+![Searxng in ChatUI](./chatui-searxng.png)
+
+```bash
+harbor up searxng chatui
+```
+
+If you want to make HuggingFace ChatUI your default UI, please see the information below:
+
+```bash
+# Replace the default webui with ChatUI
+# afterwards, you can just run `harbor up`
+harbor defaults rm webui
+harbor defaults add chatui
+
+# You'll also want to set ChatUI as a main UI
+harbor config set ui.main chatui
+
+# That'll allow you to open the ChatUI
+# directly with
+harbor open
+harbor qr
+harbor tunnel
+```
+
+
+#### Configuration
+
+ChatUI is automatically configured to run with backends supporting OpenAI-compatible APIs: Ollama, llama.cpp, TabbyAPI, etc. Note that ChatUI requires models that support system role.
+
+When running with a backend that supports running multiple models at the same time (Ollama, LiteLLM, etc.), you'll need to specify the exact model to be used.
+
+```bash
+harbor config set chatui.ollama.model llama3.1
+# Ollama model has an alias
+harbor chatui model llama3.1
+
+harbor config set chatui.litellm.model tgi
+```
+
+It's possible to adjust the image ChatUI will use:
+
+```bash
+# See current version, "latest" by default
+harbor chatui version
+
+# Set the version to use
+harbor chatui version sha-55645e4
+# Same as above
+# Also can be set in the .env file
+harbor config set chatui.version sha-55645e4
+```
+
+You can specify additional _configuration environment variables_ in the `chatui/configs/chatui.config.yml` file. [Official configuration docs](https://huggingface.co/docs/chat-ui/configuration/overview).
 
 ---
 
@@ -486,13 +571,19 @@ An OAI compatible exllamav2 API that's both lightweight and fast
 # Quickly lookup models
 harbor hf find exl2
 
+
+
 # You need to download the model first
 harbor hf dl -m Annuvin/gemma-2-2b-it-abliterated-4.0bpw-exl2 -s ./hf
+# Specific branch
+h hf dl -m bartowski/Phi-3.1-mini-4k-instruct-exl2 -s ./hf -b 8_0
+
 # If pulling from the closed or gated repo
 harbor hf token <your-token>
 
 # You can then use model specifier
 harbor tabbyapi model Annuvin/gemma-2-2b-it-abliterated-4.0bpw-exl2
+harbor tabbyapi model bartowski/Phi-3.1-mini-4k-instruct-exl2
 ```
 
 ##### Native HF CLI
@@ -502,10 +593,10 @@ harbor tabbyapi model Annuvin/gemma-2-2b-it-abliterated-4.0bpw-exl2
 harbor hf download ChenMnZ/Mistral-Large-Instruct-2407-EfficientQAT-w2g64-GPTQ
 
 # Grab actual name for the folder
-harbor hf scan-cache | grep ChenMnZ
+harbor find ChenMnZ
 
 # Set the model to run
-harbor config set /hub/models--ChenMnZ--Mistral-Large-Instruct-2407-EfficientQAT-w2g64-GPTQ/snapshots/f46105941fa36d2663f77f11840c2f49a69d6681/
+harbor config set tabbyapi.model.specifier /hub/models--ChenMnZ--Mistral-Large-Instruct-2407-EfficientQAT-w2g64-GPTQ/snapshots/f46105941fa36d2663f77f11840c2f49a69d6681/
 ```
 
 #### Starting
