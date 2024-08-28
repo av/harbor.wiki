@@ -408,21 +408,38 @@ You can find GGUF models to run on Huggingface [here](https://huggingface.co/mod
 # Quick lookup for the models
 harbof hf find gguf
 
-# 1. Using HF CLI and Hub cache - user/repo format
-# Download the model
-harbor hf download av-codes/Trinity-2-Codestral-22B-Q4_K_M-GGUF
-# Find the file
-harbor find Trinity-2-Codestral-22B-Q4_K_M-GGUF
-# Set the GGUF to llama.cpp
-# Path is relative to llamacpp container
-harbor llamacpp model /app/models/hub/models--av-codes--Trinity-2-Codestral-22B-Q4_K_M-GGUF/snapshots/c0a1f7283809423d193025e92eec6f287425ed59/trinity-2-codestral-22b-q4_k_m.gguf
-
-# 2. With llama.cpp own cache:
-# - Use a full URL of the gguf file
-
-# Set the model to run - llama.cpp will also download it from the hub
-# Config accepts a full URL (from Browser address bar)
+# 1. With llama.cpp own cache:
+#
+# - Set the model to run, will be downloaded when llamacpp starts
+#   Accepts a full URL to the GGUF file (from Browser address bar)
 harbor llamacpp model https://huggingface.co/user/repo/file.gguf
+
+# 2. Shared HuggingFace Hub cache, single file:
+#
+# - Locate the GGUF to download, for example:
+#   https://huggingface.co/bartowski/Meta-Llama-3.1-70B-Instruct-GGUF/blob/main/Meta-Llama-3.1-70B-Instruct-Q4_K_M.gguf
+# - Download a single file: <user/repo> <file.gguf>
+harbor hf download bartowski/Meta-Llama-3.1-70B-Instruct-GGUF Meta-Llama-3.1-70B-Instruct-Q4_K_M.gguf
+# - Locate the file in the cache
+harbor find Meta-Llama-3.1-70B-Instruct-Q4_K_M.gguf
+# - Set the GGUF to llama.cpp
+#   "/app/models/hub" is where the HuggingFace cache is mounted in the container
+#   "llamacpp.model.specifier" is the "raw" config key for model specifier
+#   "-m /path/to/file.gguf" is llama.cpp native CLI argument to set the model to run
+harbor config set llamacpp.model.specifier -m /app/models/hub/models--bartowski--Meta-Llama-3.1-70B-Instruct-GGUF/snapshots/83fb6e83d0a8aada42d499259bc929d922e9a558/Meta-Llama-3.1-70B-Instruct-Q4_K_M.gguf
+
+
+# 3. Shared HuggingFace Hub cache, whole repo:
+#
+# - Locate and download the repo in its entirety
+harbor hf download av-codes/Trinity-2-Codestral-22B-Q4_K_M-GGUF
+# - Find the files from the repo
+harbor find Trinity-2-Codestral-22B-Q4_K_M-GGUF
+# - Set the GGUF to llama.cpp
+#   "/app/models/hub" is where the HuggingFace cache is mounted in the container
+#   "llamacpp.model.specifier" is the "raw" config key for model specifier
+#   "-m /path/to/file.gguf" is llama.cpp native CLI argument to set the model to run
+harbor config set llamacpp.model.specifier -m /app/models/hub/models--av-codes--Trinity-2-Codestral-22B-Q4_K_M-GGUF/snapshots/c0a1f7283809423d193025e92eec6f287425ed59/trinity-2-codestral-22b-q4_k_m.gguf
 ```
 
 > [!NOTE]
