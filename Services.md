@@ -400,6 +400,12 @@ LLM inference in C/C++. Allows to bypass Ollama release cycle when needed - to g
 harbor pull llamacpp
 ```
 
+Start Harbor with `llamacpp` service:
+
+```bash
+harbor up llamacpp
+```
+
 #### Models
 
 You can find GGUF models to run on Huggingface [here](https://huggingface.co/models?sort=trending&search=gguf). After you find a model you want to run, grab the URL from the browser address bar and pass it to the `harbor config`
@@ -460,6 +466,17 @@ harbor llamacpp args '--max-tokens 1024 -ngl 100'
 
 # Edit the .env file
 HARBOR_LLAMACPP_EXTRA_ARGS="--max-tokens 1024 -ngl 100"
+```
+
+You can add `llamacpp` to default services in Harbor:
+
+```bash
+# Add llamacpp to the default services
+# Will always start when running `harbor up`
+harbor defaults add llamacpp
+
+# Remove llamacpp from the default services
+harbor defaults rm llamacpp
 ```
 
 #### `llama.cpp` CLIs and scripts
