@@ -114,16 +114,20 @@ Harbor uses [AI Dock](https://github.com/ai-dock/comfyui) to run ComfyUI. By def
 
 ```bash
 # Get current login credentials
-harbor config get comfyui.user
-harbor config get comfyui.password
+harbor comfyui user
+harbor comfyui password
 
 # Set new login credentials
-harbor config set comfyui.user user
-harbor config set comfyui.password password
+harbor comfyui user me
+harbor comfyui password mypassword
 
 # Disable/enable web AI Dock auth altogether
-harbor config set comfyui.auth false
-harbor config set comfyui.auth true
+harbor comfyui auth false
+
+# Underlying config aliases and ENV variables
+harbor config get comfyui.user     # HARBOR_COMFYUI_USER
+harbor config get comfyui.password # HARBOR_COMFYUI_PASSWORD
+harbor config get comfyui.auth     # HARBOR_COMFYUI_AUTH
 ```
 
 #### Configuration
@@ -142,6 +146,8 @@ echo $(harbor home)/comfyui
 # Sync workspace after updating the nodes
 harbor comfyui sync
 ```
+
+
 
 
 
