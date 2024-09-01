@@ -135,6 +135,9 @@ ComfyUI is mainly configured via the UI itself. Harbor will use the `comfyui` fo
 echo $(harbor home)/comfyui
 ```
 
+- [ComfyUI Community Documentation](https://docs.comfy.org/get_started/introduction)
+- [ComfyUI Community Manual](https://blenderneko.github.io/ComfyUI-docs/)
+
 ---
 
 ### [LibreChat](https://github.com/danny-avila/LibreChat)
