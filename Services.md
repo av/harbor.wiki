@@ -135,6 +135,16 @@ ComfyUI is mainly configured via the UI itself. Harbor will use the `comfyui` fo
 echo $(harbor home)/comfyui
 ```
 
+> [!IMPORTANT]
+> ComfyUI uses `pip` dependencies for managing custom nodes. Those are not automatically synced to the local workspace, so won't automatically persist between Harbor restarts.
+
+```bash
+# Sync workspace after updating the nodes
+harbor comfyui sync
+```
+
+
+
 - [ComfyUI Community Documentation](https://docs.comfy.org/get_started/introduction)
 - [ComfyUI Community Manual](https://blenderneko.github.io/ComfyUI-docs/)
 
