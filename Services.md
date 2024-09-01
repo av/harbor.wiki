@@ -147,9 +147,17 @@ echo $(harbor home)/comfyui
 harbor comfyui sync
 ```
 
+```bash
+# See current version
+harbor comfyui version
 
+# Set the version to use
+# Accepts package tags from
+# AI Dock GHCR: https://github.com/ai-dock/comfyui/pkgs/container/comfyui
+harbor comfyui version latest-rocm
+```
 
-
+#### Documentation
 
 - [ComfyUI Community Documentation](https://docs.comfy.org/get_started/introduction)
 - [ComfyUI Community Manual](https://blenderneko.github.io/ComfyUI-docs/)
