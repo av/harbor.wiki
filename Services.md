@@ -103,6 +103,7 @@ This ui will let you design and execute advanced stable diffusion pipelines usin
 harbor pull comfyui
 
 # Start the service
+# Note that this will
 harbor up comfyui
 
 # [Optional] once started, open the UI
@@ -130,6 +131,8 @@ harbor config get comfyui.password # HARBOR_COMFYUI_PASSWORD
 harbor config get comfyui.auth     # HARBOR_COMFYUI_AUTH
 ```
 
+Harbor uses AI Dock setup that includes a provisioning script for Flux models compatible with the Open WebUI. You can find provisioning script documentation [here](https://github.com/ai-dock/base-image/wiki/4.0-Running-the-Image#provisioning-script), and list of available scripts in the AI Dock's ComfyUI repo [here](https://github.com/ai-dock/comfyui/tree/main/config/provisioning).
+
 #### Configuration
 
 ComfyUI is mainly configured via the UI itself. Harbor will use the `comfyui` folder in the workspace to store the configuration files.
@@ -144,8 +147,10 @@ echo $(harbor home)/comfyui
 
 ```bash
 # Sync workspace after updating the nodes
-harbor comfyui sync
+harbor comfyui workspace sync
 ```
+
+Additional configuration via Harbor CLI:
 
 ```bash
 # See current version
@@ -161,6 +166,7 @@ harbor comfyui version latest-rocm
 
 - [ComfyUI Community Documentation](https://docs.comfy.org/get_started/introduction)
 - [ComfyUI Community Manual](https://blenderneko.github.io/ComfyUI-docs/)
+- [AI Dock Wiki](https://github.com/ai-dock/base-image/wiki)
 
 ---
 
