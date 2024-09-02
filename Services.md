@@ -106,10 +106,16 @@ harbor pull comfyui
 # Note that this will
 harbor up comfyui
 
+# [Recommended] see service logs to monitor
+# initial downloads and setup
+harbor logs comfyui -n 100
+
 # [Optional] once started, open the UI
 # in your default browser
 harbor open comfyui
 ```
+
+Click "Load Default"
 
 Harbor uses [AI Dock](https://github.com/ai-dock/comfyui) to run ComfyUI. By default, it has authentication enabled and required to access the service.
 
@@ -134,6 +140,8 @@ harbor config get comfyui.auth     # HARBOR_COMFYUI_AUTH
 Harbor uses AI Dock setup that includes a provisioning script for Flux models compatible with the Open WebUI. You can find provisioning script documentation [here](https://github.com/ai-dock/base-image/wiki/4.0-Running-the-Image#provisioning-script), and list of available scripts in the AI Dock's ComfyUI repo [here](https://github.com/ai-dock/comfyui/tree/main/config/provisioning).
 
 #### Configuration
+
+By default, Harbor will load ComfyUI pre-configured to run FLUX models.
 
 ComfyUI is mainly configured via the UI itself. Harbor will use the `comfyui` folder in the workspace to store the configuration files.
 
@@ -162,11 +170,19 @@ harbor comfyui version
 harbor comfyui version latest-rocm
 ```
 
+##### Open WebUI
+
+When running ComfyUI, Open WebUI will also be pre-configured to run a FLUX-based workflow for generating images.
+
+Please refer to the [official Open WebUI documentation](https://docs.openwebui.com/tutorial/images/#setting-up-open-webui-with-comfyui) to adjust the image generation workflow.
+
+
 #### Documentation
 
 - [ComfyUI Community Documentation](https://docs.comfy.org/get_started/introduction)
 - [ComfyUI Community Manual](https://blenderneko.github.io/ComfyUI-docs/)
 - [AI Dock Wiki](https://github.com/ai-dock/base-image/wiki)
+- [Open WebUI and ComfyUI](https://docs.openwebui.com/tutorial/images/#setting-up-open-webui-with-comfyui)
 
 ---
 
