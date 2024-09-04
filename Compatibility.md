@@ -163,3 +163,31 @@ user@os:~/code/harbor$ ▼ du -h $(harbor home)/tts
 1.9G	/home/user/code/harbor/tts/voices
 1.9G	/home/user/code/harbor/tts
 ```
+
+## Ollama - truncated input
+
+When using OpenAI-compatible endpoints - there's no way to specify `num_ctx` (context size) for the model. This parameter affects how the model is loaded into memory, so must be known/set ahead of inference and Ollama can't change it on a per-request basis or dynamically.
+
+#### Workaround
+
+Create a new Modelfile from the base model specifying desired `num_ctx` parameter by default. Here's an example:
+
+```bash
+# 1. Export Modelfile for the LLM:
+harbor ollama show --modelfile model > Modelfile
+
+# 2. Edit the Modelfile to include the desired num_ctx:
+# FROM model
+# PARAMETER num_ctx 128000
+code ./Modelfile
+
+# 3. Put modelfile into a folder that is shared with ollama service:
+cp Modelfile $(harbor home)/ollama/modelfiles/Modelfile
+
+# 4. Import the Modelfile back:
+# "/modelfiles" is where the shared folder from above is mounted
+harbor ollama create -f /modelfiles/Modelfile model-128k
+
+# 4. Verify the import
+harbor ollama show model-128k
+```
