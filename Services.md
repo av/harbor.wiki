@@ -2230,6 +2230,23 @@ By default `aichat` will connect to `ollama` as an LLM backend. `aichat` uses Op
 harbor aichat model codestral
 ```
 
+When using different backends, you will want to adjust the `aichat model` accordingly.
+
+```bash
+# Start with vllm
+harbor up vllm
+
+# Set the model for aichat
+# to the same as vllm
+harbor aichat model $(harbor vllm model)
+
+# Use aichat
+harbor aichat
+```
+
+> [!WARN]
+> Harbor pre-confiugures `aichat` to run with compatible LLM backends, however it wasn't tested with all of them. Please, report any issues you encounter.
+
 Harbor uses custom-built image of `aichat` until official images are available, so to update to the latest version you'll need to rebuild:
 
 ```bash
