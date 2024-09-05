@@ -4,18 +4,18 @@ You'll find many more detailed examples in the [Services](./Services.md) and [Ha
 
 ## Getting Started
 
-1. Start Harbor with default services:
+Start Harbor with default services:
 
 ```bash
 harbor up
 ```
 
-This will start Ollama and Open WebUI by default.
+This will start Ollama and Open WebUI by default. These two are default services
 
 > [!TIP]
 > You can configure default services using [`harbor defaults`](./Harbor-CLI-Reference.md#harbor-defaults)
 
-2. Access the Open WebUI interface:
+Access the Open WebUI interface:
 
 ```bash
 harbor open
@@ -24,14 +24,20 @@ harbor open
 > [!TIP]
 > `harbor open` uses `harbor url` under the hood. You can specify a service name to open a specific service URL:
 > ```bash
-> harbor open <service_name>
+> # See the URL
+> harbor url
+>
+> harbor open <service handle>
 > ```
 
-3. To add additional services, use:
+To add additional services, use:
 
 ```bash
-harbor up <service_name>
+harbor up <service handle>
 ```
+
+> [!TIP]
+> Every service in Harbor will have its own dedicated "handle" that can be used with most compatible commands.
 
 For example:
 ```bash
