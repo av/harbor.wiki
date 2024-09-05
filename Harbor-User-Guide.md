@@ -21,14 +21,12 @@ Access the Open WebUI interface:
 harbor open
 ```
 
-> [!TIP]
-> `harbor open` uses `harbor url` under the hood. You can specify a service name to open a specific service URL:
-> ```bash
-> # See the URL
-> harbor url
->
-> harbor open <service handle>
-> ```
+`harbor open` uses `harbor url` under the hood. You can specify a service name to open a specific service URL:
+```bash
+# See the URL
+harbor url <service handle>
+harbor open <service handle>
+```
 
 To add additional services, use:
 
@@ -37,42 +35,47 @@ harbor up <service handle>
 ```
 
 > [!TIP]
-> Every service in Harbor will have its own dedicated "handle" that can be used with most compatible commands.
+> Every service in Harbor will have its own dedicated "handle" that can be used with most compatible commands. You'll find all the handles in the [Services](./Services.md) section. For example, Open WebUI has the handle `webui`.
 
 For example:
 ```bash
 harbor up searxng
 ```
 
-## Managing Models
+## Running LLMs
 
 ### Ollama
 
-- List available models:
+Ollama is the default LLM backend due to its convenience for the end-user, it's main benefit is that it determines system resources and features very well automatically.
+
+List available models:
 ```bash
 harbor ollama list
 ```
 
-- Pull a new model:
+Pull a new model:
 ```bash
 harbor ollama pull <model_name>
 ```
 
+> [!TIP]
+> You can run any `ollama` commands via `harbor ollama ...`
+
 ### llama.cpp
 
-- Set model to run:
+Set model to run:
 ```bash
 harbor llamacpp model <huggingface_model_url>
 ```
 
-- Download model to shared cache:
+Download model to shared cache:
 ```bash
 harbor hf download <user/repo> <file.gguf>
 ```
 
 ### vLLM
 
-- Set model:
+Set model:
 ```bash
 harbor vllm model <model_name>
 ```
