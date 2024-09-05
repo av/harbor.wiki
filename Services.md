@@ -2266,3 +2266,4 @@ harbor config set aichat.config.path /opt/aichat/config
 harbor aichat workspace
 ```
 
+- [Official aichat wiki](https://github.com/sigoden/aichat/wiki)
