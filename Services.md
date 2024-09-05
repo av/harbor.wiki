@@ -338,6 +338,8 @@ You can specify additional _configuration environment variables_ in the `chatui/
 > Handle: `lobechat`
 > URL: [http://localhost:34071](http://localhost:34071)
 
+![Lobe Chat splash image](https://raw.githubusercontent.com/lobehub/lobe-chat/main/public/og/cover.png)
+
 Lobe Chat - an open-source, modern-design AI chat framework. Supports Multi AI Providers( OpenAI / Claude 3 / Gemini / Ollama / Azure / DeepSeek), Knowledge Base (file upload / knowledge management / RAG )
 
 #### Starting
