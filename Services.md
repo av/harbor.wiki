@@ -2321,6 +2321,10 @@ harbor aichat workspace
 [![Twitter Follow](https://img.shields.io/twitter/follow/Auto_GPT?style=social)](https://twitter.com/Auto_GPT) &ensp;
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
+> [!INFO]
+> Unfortunately, official Docker images are not configurable to run with
+> local models, so this service support is half-baked.
+
 **AutoGPT** is a powerful tool that lets you create and run intelligent agents. These agents can perform various tasks automatically, making your life easier.
 
 #### Starting
@@ -2336,3 +2340,11 @@ harbor up autogpt
 #### Configuration
 
 You can adjust `override.env` in the AutoGPT workspace to configure the service.
+
+```bash
+# See the full path to the override.env file
+echo $(harbor home)/autogpt/override.env
+
+# Edit the file with your favorite editor
+vscode $(harbor home)/autogpt/override.env
+```
