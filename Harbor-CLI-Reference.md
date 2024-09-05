@@ -1003,6 +1003,11 @@ harbor --version
 
 ### `harbor config`
 
+```bash
+# Show the help for the config command
+harbor config --help
+```
+
 Allows working with the harbor configuration via the CLI. Mostly useful for the automation and scripting, as the configuration can also be managed via the `.env` file variables.
 
 Translating CLI config fields to `.env` file variables:
