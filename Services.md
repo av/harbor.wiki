@@ -2350,3 +2350,40 @@ echo $(harbor home)/autogpt/override.env
 # Edit the file with your favorite editor
 vscode $(harbor home)/autogpt/override.env
 ```
+
+---
+
+### [omnichain](https://github.com/zenoverflow/omnichain/tree/main)
+
+> Handle: `omnichain`
+> URL: [http://localhost:34081](http://localhost:34081)
+
+Efficient visual programming for AI language models
+
+![omnichain UI screenshot](./omnichain.png)
+- [Getting started](https://omnichain.zenoverflow.com)
+- [Setup](https://omnichain.zenoverflow.com/docs/setup)
+- [LLM Support](https://omnichain.zenoverflow.com/docs/llm-backends)
+- [API](https://omnichain.zenoverflow.com/docs/chains-api)
+- [Examples](https://omnichain.zenoverflow.com/examples/basic-chatbot)
+
+#### Starting
+
+```bash
+# [Optional] pre-build the image
+harbor build omnichain
+
+# Start the service
+harbor up omnichain
+
+# [Optional] Open the UI
+harbor open omnichain
+```
+
+#### Configuration
+
+By default, Omnichain is not pre-configured with any external connections, as everything is specific for any given chain. It means that you'd connect specific chains to the LLM backends in Harbor upon creating them.
+
+To make the testing easier, download and import sample chain that was pre-configured to work with `ollama` in Harbor.
+
+
