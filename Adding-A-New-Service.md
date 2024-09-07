@@ -39,6 +39,32 @@ compose.x.service.otherservice.yml
   - Anything outlining a dependency should go into cross-service files
 - See Harbor's `.env` for the shared things like folder locations, tokens, etc. that might be needed
 
+You'll find plenty of examples in the repo, but here's a simple one:
+
+```yaml
+services:
+  service:
+    # It's important to keep Harbor's container prefix
+    container_name: ${HARBOR_CONTAINER_PREFIX}.service
+    # Prefer to make version customizable
+    image: repo/image:${HARBOR_SERVICE_VERSION}
+    ports:
+    # When multiple ports are exposed, the one with lowest
+    # in-container port will be the "main" one
+      - ${HARBOR_SERVICE_HOST_PORT}:80
+    volumes:
+    # Service local workspace
+      - ./service/data:/app/data
+    # Global service cache/config folder should be
+    # set via a variable
+      - ${HARBOR_SERVICE_CACHE_CACHE}:/app/cache
+    env_file:
+    # Always add the main .env
+      - ./.env
+    # If service supports it, add an override too
+      - ./service/override.env
+```
+
 ### 3. Service volumes
 
 Keep in mind that service might want to persist some files, or be integrated with global config or global caches. Reflect on that in the main service definition.
@@ -155,3 +181,78 @@ services:
 ### 6.3. Service sub-CLI
 
 If the service has its own sub-cli, i.e. `harbor service`, ensure to also add the shortcuts for arg management there.
+
+You can use two helpers for quickly mapping sub-cli sections to the configuration:
+- `env_manager_alias` - for string values (get/set syntax depending on the value presence + help)
+- `env_manager_arr` - for array value (ls/rm/add syntax + help)
+
+Example:
+```bash
+# Service sub-cli should be a dedicated bash function
+# with the "run_<service>_command" name
+run_service_command() {
+    case "$1" in
+        version)
+            shift
+            env_manager_alias service.version "$@"
+            ;;
+        tags)
+            shift
+            env_manager_arr service.tags --on-set update_main_key "$@"
+            ;;
+        *)
+            echo "Usage: harbor service {version|tags}"
+            # When nothing matched at a service level
+            # return the special exit code to indicate
+            # that this command could be retried with a
+            # different order of arguments
+            return $scramble_exit_code
+            ;;
+    esac
+}
+
+main_entrypoint() {
+    case "$1" in
+        # Add the service to the main CLI router
+        # you can use aliases where semantically correct
+        newservice)
+            shift
+            run_service_command "$@"
+            ;;
+        # Other cases...
+    esac
+}
+```
+
+### 7. Test the service
+
+```bash
+# Start the service to debug
+harbor up service
+
+# See the logs
+harbor logs service
+
+# Check if the port mapping is correct
+harbor open service
+harbor url service
+harbor url -i service
+harbor url -a service
+harbor qr service
+
+# Inspect/debug the container if needed
+# 1. Start the shell in service container
+harbor shell service
+# 2. Run arbirary commands in running service container
+harbor exec service <...>
+# 3. Run one-off container with service image
+harbor run service <...>
+```
+
+### 8. Document the new service
+
+Add some information about the service to:
+- `show_help`
+- `harbor.prompt` files across the repo
+- Wiki - Services, with examples and instructions
+- Service Roaster section in the README
