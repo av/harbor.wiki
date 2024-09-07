@@ -2384,6 +2384,17 @@ harbor open omnichain
 
 By default, Omnichain is not pre-configured with any external connections, as everything is specific for any given chain. It means that you'd connect specific chains to the LLM backends in Harbor upon creating them.
 
-To make the testing easier, download and import sample chain that was pre-configured to work with `ollama` in Harbor.
+Harbor runs a custom version of the `omnichain` that was made compatible with `webui`. You'll see your chains as models in your Workplace there.
+
+- [Official Omnichain documentation](https://omnichain.zenoverflow.com/docs/setup)
+- [Omnichain examples](https://omnichain.zenoverflow.com/examples/basic-chatbot)
+
+#### Example
+
+To make the testing easier, you can use a sample chain that was pre-configured to work with `ollama` in Harbor.
+
+- [HarborChat.json](https://github.com/av/harbor/blob/main/omnichain/examples/HarborChat.json) - chat with Harbor CLI
+
+![Import HarborChat](./omnichain-import.png)
 
 
