@@ -224,7 +224,7 @@ main_entrypoint() {
 }
 ```
 
-### 7. Test the service
+## 7. Test the service
 
 ```bash
 # Start the service to debug
@@ -249,7 +249,7 @@ harbor exec service <...>
 harbor run service <...>
 ```
 
-### 8. Document the new service
+## 8. Document the new service
 
 Add some information about the service to:
 - `show_help`
