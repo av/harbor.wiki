@@ -2413,3 +2413,193 @@ To make the testing easier, you can use a sample chain that was pre-configured t
 - [HarborChat.json](https://github.com/av/harbor/blob/main/omnichain/examples/HarborChat.json) - chat with Harbor CLI
 
 ![Import HarborChat](./omnichain-import.png)
+
+### `bench`
+
+> Handle: `bench`
+> URL: -
+
+![Screenshot of Apache Superset with the data from the bench](./bench-superset.png)
+
+`bench` is a built-in benchmark service for measuring the quality of LLMs. It has a few specific design goals in mind:
+- Work with OpenAI-compatible APIs (not running LLMs on its own)
+- Benchmark tasks and success criteria are defined by you
+- Focused on chat/instruction tasks
+
+`bench` uses another LLM as a judge to evaluate the quality of the responses.
+
+#### Starting
+
+```bash
+# [Optional] pre-build the image
+harbor build bench
+
+# Run the benchmark
+# --name is required to give this run a meaningful name
+harbor bench --name starting
+
+# Open the results
+harbor bench results
+```
+
+In the `results` folder, you'll find following files:
+- `results.json` - raw results
+- `results.csv` - results in CSV format
+- `runs.json` - run logs with all the LLM outputs
+- `config.json` - configuration used for the benchmark
+
+#### Configuration
+
+To run `bench` - you'll want to configure the tasks and LLMs to run them.
+
+See all configuration options:
+```bash
+harbor config list | grep BENCH
+```
+
+##### Tasks
+
+`bench` is designed for you to bring your own tasks. To do so, you should point the service to the file with the tasks in a specific format.
+
+```bash
+# See where the current tasks file is placed
+# by default will be in the ./bench/defaultTasks.yml
+harbor bench tasks
+
+# Use the custom tasks file
+harbor bench tasks /path/to/tasks.yml
+```
+
+The expected format is:
+
+```yaml
+  # Tags: first tag can outline supposed complexity,
+  # and other ones the focus area of the task for later
+  # analysis and aggregation
+- tags: [easy, area]
+  # This will be sent to the LLM as an instruction
+  question: How to eat an elephant?
+  # Allows you to specify the success criteria
+  # This should contain a set of criteria, every
+  # one will be evaluated separately, and the judge
+  # will decide if the response meets the criteria or not
+  criteria:
+    bites: Response mentions that it should be done one bite at a time
+    context: Response mentions that the elephant is a metaphor for a big task
+
+- tags: [hard, tricky]
+  question: How many 'r' are in the word 'paranoia'?
+  criteria:
+    # The only limitation for criteria is how easy it
+    # is for the judge to evaluate
+    count: Response mentions that there are thirteen 'r' in the word 'paranoia'
+```
+
+##### LLMs
+
+Bench runs against with two LLMs that can be configured as following:
+
+```bash
+# The LLM that is being tested
+harbor bench model [model]
+harbor bench api [url]
+harbor bench key [key]
+
+# The LLM that is used as a judge
+harbor bench judge [url]
+harbor bench judge_api [url]
+harbor bench judge_key [key]
+```
+
+All options are using the get/set interface where if no argument is given - the current value is returned.
+
+On top of that, `bench` has a coolr permutation feature to test multiple instances of the LLMs and configurations in the same go. It works on top of [OpenAI Chat Completion](https://platform.openai.com/docs/api-reference/chat/create) API. You can specify top-level keys from that API as variants. The variants will then be combined in all possible permutations.
+
+Here's an example:
+
+```bash
+# Your tasks will run 3 times, each time with a different
+# temperature setting for the LLM
+harbor bench variants --temperature 0 --temperature 0.5 --temperature 1
+
+# When the bench starts - you'll see the table of the permutations
+┌───────┬───────────────┬───────────────────────┬─────────────┐
+│ (idx) │ model         │ apiUrl                │ temperature │
+├───────┼───────────────┼───────────────────────┼─────────────┤
+│     0 │ "llama3.1:8b" │ "http://ollama:11434" │ "0"         │
+│     1 │ "llama3.1:8b" │ "http://ollama:11434" │ "0.5"       │
+│     2 │ "llama3.1:8b" │ "http://ollama:11434" │ "1.0"       │
+└───────┴───────────────┴───────────────────────┴─────────────┘
+```
+
+It doesn't stop at the `temperature`, here are some other options:
+
+```bash
+# Specify model IDs
+--model llama3.1:8b-q2 --model llama3.1:8b-q4 --model llama3.1:8b-q8
+
+# Specify API URLs
+--apiUrl http://ollama:11434 --apiUrl http://vllm:11434
+
+# Frequency/presence penalty
+--frequency_penalty=-2.0 --frequency_penalty=0.0 --frequency_penalty=2.0
+--presence_penalty=-2.0 --presence_penalty=0.0 --presence_penalty=2.0
+
+# Seeds
+--seed 38295 --seed 382
+
+# Top P
+--top_p 0.5 --top_p 0.7 --top_p 0.9
+```
+
+All these can be combined with one another, the order doesn't matter. If the underlying API supports custom options, they can also be added in the same format.
+
+```bash
+# 2 temperature values combined with 2 different models
+--temperature 0 --temperature 1 --model gemma2:2b-it --model phi3.5:4b-instruct
+# This test will create 4 permutations
+┌───────┬──────────────────────┬───────────────────────┬─────────────┐
+│ (idx) │ model                │ apiUrl                │ temperature │
+├───────┼──────────────────────┼───────────────────────┼─────────────┤
+│     0 │ "gemma2:2b-it"       │ "http://ollama:11434" │ "0"         │
+│     1 │ "gemma2:2b-it"       │ "http://ollama:11434" │ "1"         │
+│     2 │ "phi3.5:4b-instruct" │ "http://ollama:11434" │ "0"         │
+│     3 │ "phi3.5:4b-instruct" │ "http://ollama:11434" │ "1"         │
+└───────┴──────────────────────┴───────────────────────┴─────────────┘
+
+# Running against two different APIs
+--temperature 0 --temperature 1 --model gemma2:2b-it --model phi3.5:4b-instruct --apiUrl http://ollama:11434 --apiUrl http://vllm:11434
+# 8 permutations
+┌───────┬──────────────────────┬───────────────────────┬─────────────┐
+│ (idx) │ model                │ apiUrl                │ temperature │
+├───────┼──────────────────────┼───────────────────────┼─────────────┤
+│     0 │ "gemma2:2b-it"       │ "http://ollama:11434" │ "0"         │
+│     1 │ "gemma2:2b-it"       │ "http://ollama:11434" │ "1"         │
+│     2 │ "phi3.5:4b-instruct" │ "http://ollama:11434" │ "0"         │
+│     3 │ "phi3.5:4b-instruct" │ "http://ollama:11434" │ "1"         │
+│     4 │ "gemma2:2b-it"       │ "http://vllm:11434"   │ "0"         │
+│     5 │ "gemma2:2b-it"       │ "http://vllm:11434"   │ "1"         │
+│     6 │ "phi3.5:4b-instruct" │ "http://vllm:11434"   │ "0"         │
+│     7 │ "phi3.5:4b-instruct" │ "http://vllm:11434"   │ "1"         │
+└───────┴──────────────────────┴───────────────────────┴─────────────┘
+```
+
+For example, here's a set of variants you'd use to find the acceptable quant of `llama3.1` and approximate `temperature` that is better suited for your task:
+
+```bash
+harbor bench variants \
+  --temperature 0 \
+  --temperature 0.25 \
+  --temperature 0.5 \
+  --temperature 0.75 \
+  --temperature 1 \
+  --model llama3.1:8b-instruct-q2_K \
+  --model llama3.1:8b-instruct-q4_0 \
+  --model llama3.1:8b-instruct-q6_K \
+  --model llama3.1:8b-instruct-q8_0 \
+  --max_tokens 1024
+```
+
+#### Results
+
+Harbor doesn't focus on presenting the results (yet). We suggest to import them into tools like [Apache Superset](https://superset.apache.org/docs/using-superset/exploring-data/) or [Tableau](https://help.tableau.com/current/server/en-us/csvguidelines.htm) for further analysis.
