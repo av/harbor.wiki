@@ -215,3 +215,29 @@ harbor bench model $MODEL
 harbor bench api $API_URL
 harbor bench --name $SERVICE
 ```
+
+You can pre-configure the backends as needed to verify the performance in specific conditions.
+
+```bash
+# This example uses Judge from OpenRouter
+OPENROUTER_KEY=<your-key>
+# Custom tasks file, relative to $(harbor home)
+TASKS=./scripts/bench/smallama.yaml
+
+# Llamacpp config
+h llamacpp model https://huggingface.co/lmstudio-community/Meta-Llama-3.1-8B-Instruct-GGUF/blob/main/Meta-Llama-3.1-8B-Instruct-Q8_0.gguf
+h llamacpp args -ngl 99 --ctx-size 2048 -np 4
+
+# Bench config
+h bench model /root/.cache/llama.cpp/Meta-Llama-3.1-8B-Instruct-Q8_0.gguf
+h bench api http://harbor.llamacpp:8080
+h bench variants --temperature 0 --temperature 0.25 --temperature 0.5 --temperature 0.75 --temperature 1.0 --max_tokens 1024
+h bench judge mistralai/mistral-nemo
+h bench judge_api https://openrouter.ai/api
+h bench judge_key $OPENROUTER_KEY
+h bench tasks $TASKS
+h config set bench.parallel 4
+
+h bench --name smallama
+```
+
