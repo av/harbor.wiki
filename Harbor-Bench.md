@@ -78,6 +78,21 @@ The expected format is:
     count: Response mentions that there are thirteen 'r' in the word 'paranoia'
 ```
 
+You can use the LLM-as-a-judge to establish free-form criteria for the tasks:
+
+```yaml
+- tags: [easy, creative]
+  question: Invent a new unconventional sandwich recipe
+  criteria:
+    creativity: Suggested recipe is creative and original, it's nothing you heard of before
+    taste: You expect described sandwich to taste good
+    texture: You expect described sandwich to have a good texture
+    looks: You expect described sandwich to look good
+    practicality: You expect described sandwich to be practical to make
+```
+
+Please note, that the judge's own performance would be a defining factor in the quality of the evaluation as well.
+
 ##### LLMs
 
 Bench runs against with two LLMs that can be configured as following:
