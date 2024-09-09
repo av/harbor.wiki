@@ -847,8 +847,8 @@ harbor hf token <your-token>
 
 #### Models
 
-- [Official Quantization docs](https://github.com/PygmalionAI/aphrodite-engine/wiki/8.-Quantization)
-- [Supported Model Architectures](https://github.com/PygmalionAI/aphrodite-engine/tree/main/aphrodite/modeling/models)
+- [Official Quantization docs](https://aphrodite.pygmalion.chat/pages/quantization/support-matrix.html)
+- [Supported Model Architectures](https://aphrodite.pygmalion.chat/pages/usage/models.html)
 
 ```bash
 # Open HF Search to find the models
@@ -865,7 +865,7 @@ harbor aphrodite model infly/INF-34B-Chat-AWQ
 
 #### Configuration
 
-- [Official Engine Options docs](https://github.com/PygmalionAI/aphrodite-engine/wiki/3.-Engine-Options)
+- [Official Engine Options docs](https://aphrodite.pygmalion.chat/pages/usage/openai.html#command-line-arguments-for-the-server)
 
 ```bash
 # Get/Set the extra arguments for
@@ -995,6 +995,9 @@ harbor up mistralrs
 Specify extra args via the Harbor CLI:
 
 ```bash
+# See available options
+harbor run mistralrs --help
+
 # Get/Set the extra arguments
 harbor mistralrs args --no-paged-attn
 ```
@@ -1489,7 +1492,6 @@ Here's a cool example based on the sample workflows from above:
 
 - WebUI uses Dify "Web Llama" workflow as a chat backend
 - Dify runs the whole workflow as outlined in the "Starting" section of this guide
-
 
 ---
 

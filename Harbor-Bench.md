@@ -218,26 +218,141 @@ harbor bench run --name $SERVICE
 
 You can pre-configure the backends as needed to verify the performance in specific conditions.
 
+##### llama.cpp example
+
 ```bash
 # This example uses Judge from OpenRouter
 OPENROUTER_KEY=<your-key>
-# Custom tasks file, relative to $(harbor home)
-TASKS=./scripts/bench/smallama.yaml
+TASKS=<path-to-tasks-file>
 
 # Llamacpp config
 h llamacpp model https://huggingface.co/lmstudio-community/Meta-Llama-3.1-8B-Instruct-GGUF/blob/main/Meta-Llama-3.1-8B-Instruct-Q8_0.gguf
 h llamacpp args -ngl 99 --ctx-size 2048 -np 4
 
 # Bench config
+# 1. LLM
 h bench model /root/.cache/llama.cpp/Meta-Llama-3.1-8B-Instruct-Q8_0.gguf
 h bench api http://harbor.llamacpp:8080
 h bench variants --temperature 0 --temperature 0.25 --temperature 0.5 --temperature 0.75 --temperature 1.0 --max_tokens 1024
+# 2. Judge
 h bench judge mistralai/mistral-nemo
 h bench judge_api https://openrouter.ai/api
 h bench judge_key $OPENROUTER_KEY
+# 3. Common
 h bench tasks $TASKS
 h config set bench.parallel 4
 
 h bench run --name smallama
 ```
 
+##### Aphrodite Engine example
+
+Pre-download the model:
+
+```bash
+# Meta-Llama-3.1-8B-Instruct is a gated repo,
+# HF token is needed
+h hf token <your-token>
+
+# Download the model
+h hf download meta-llama/Meta-Llama-3.1-8B-Instruct
+```
+
+Configure and run the bench:
+
+```bash
+# This example uses Judge from OpenRouter
+OPENROUTER_KEY=<your-key>
+TASKS=<path-to-tasks-file>
+NAME=engbench
+
+# Aphrodite config
+h aphrodite model meta-llama/Meta-Llama-3.1-8B-Instruct
+h aphrodite args --quantization fp8 --max-model-len 2048
+
+# Bench config
+h bench model $(h aphrodite model)
+h bench api $(h url -i aphrodite)
+h bench variants --temperature 0 --temperature 1.0 --max_tokens 1024
+
+# The rest of the config is identical to the llama.cpp example
+# h bench judge mistralai/mistral-nemo
+# h bench judge_api https://openrouter.ai/api
+# h bench judge_key $OPENROUTER_KEY
+# h bench tasks $TASKS
+# h config set bench.parallel 4
+
+# Run the bench
+h bench run --name aphrodite-${NAME}
+```
+
+##### Dify Configuration example
+
+Dify configuration is similar to connecting it to the other Harbor Services, you need to follow the steps from [Dify Integration](./Services.md#integration) guide.
+
+Once that done, you can point the `bench` to the Dify service:
+
+```bash
+# This example uses Judge from OpenRouter
+OPENROUTER_KEY=<your-key>
+TASKS=<path-to-tasks-file>
+NAME=engbench
+
+# Dify config
+# - You need to pre-set the configuration Dify
+# OpenAI proxy will serve.
+# - Dify will figure out which workflow to serve, based on this
+# Workflow API Key
+h config set dify.openai.workflow <workflow-key>
+
+# Bench config
+# model can be anything, as Dify will figure out
+# which workflow to serve based on the API key
+h bench model dify
+h bench api $(h url -i dify)
+# Reset, just in case
+h bench variants ""
+
+# The rest of the config is identical to the llama.cpp example
+# h bench judge mistralai/mistral-nemo
+# h bench judge_api https://openrouter.ai/api
+# h bench judge_key $OPENROUTER_KEY
+# h bench tasks $TASKS
+# h config set bench.parallel 4
+
+# Run the bench
+h bench run --name dify-${NAME}
+```
+
+#### Mistral.rs Configuration example
+
+Mistral.rs is a Rust-based LLM backend that can be configured in a similar way to the other services:
+
+```bash
+OPENROUTER_KEY=<your-key>
+TASKS=<path-to-tasks-file>
+NAME=engbench
+
+# Mistral.rs config
+h mistralrs model microsoft/Phi-3.5-mini-instruct
+h mistralrs type plain
+h mistralrs arch phi3
+h mistralrs isq ""
+h mistralrs args --no-paged-attn
+
+# Bench config
+h bench model $(h mistralrs model)
+h bench api $(h url -i mistralrs)
+# Reset, just in case
+h bench variants ""
+
+# The rest of the config is identical to the llama.cpp example
+# h bench judge mistralai/mistral-nemo
+# h bench judge_api https://openrouter.ai/api
+# h bench judge_key $OPENROUTER_KEY
+# h bench tasks $TASKS
+# h config set bench.parallel 4
+
+# Run the bench
+h bench run --name mistral-${NAME}
+```
