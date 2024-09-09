@@ -19,7 +19,7 @@ harbor build bench
 
 # Run the benchmark
 # --name is required to give this run a meaningful name
-harbor bench --name starting
+harbor bench run --name starting
 
 # Open the results
 harbor bench results
@@ -213,7 +213,7 @@ API_URL=$(harbor url -i $SERVICE)
 
 harbor bench model $MODEL
 harbor bench api $API_URL
-harbor bench --name $SERVICE
+harbor bench run --name $SERVICE
 ```
 
 You can pre-configure the backends as needed to verify the performance in specific conditions.
@@ -238,6 +238,6 @@ h bench judge_key $OPENROUTER_KEY
 h bench tasks $TASKS
 h config set bench.parallel 4
 
-h bench --name smallama
+h bench run --name smallama
 ```
 
