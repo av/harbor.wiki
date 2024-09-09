@@ -831,6 +831,20 @@ harbor tabbyapi docs
 
 PygmalionAI's large-scale inference engine
 
+#### Starting
+
+```bash
+# [Optional] pre-pull the image, ~5GB
+harbor pull aphrodite
+
+# Start the service
+harbor up aphrodite
+
+# [Optional] When loading closed/gated models
+# provision the token
+harbor hf token <your-token>
+```
+
 #### Models
 
 - [Official Quantization docs](https://github.com/PygmalionAI/aphrodite-engine/wiki/8.-Quantization)
