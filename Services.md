@@ -774,12 +774,9 @@ An OAI compatible exllamav2 API that's both lightweight and fast
 # Quickly lookup models
 harbor hf find exl2
 
-
-
-# You need to download the model first
+# Using HuggingFaceDownloader
 harbor hf dl -m Annuvin/gemma-2-2b-it-abliterated-4.0bpw-exl2 -s ./hf
-# Specific branch
-h hf dl -m bartowski/Phi-3.1-mini-4k-instruct-exl2 -s ./hf -b 8_0
+harbor hf dl -m bartowski/Phi-3.1-mini-4k-instruct-exl2 -s ./hf -b 8_0
 
 # If pulling from the closed or gated repo
 harbor hf token <your-token>
@@ -819,6 +816,10 @@ harbor tabbyapi args --log-prompt true
 # See TabbyAPI docs
 harbor tabbyapi docs
 ```
+
+#### Configuration
+
+- [Server options](https://github.com/theroyallab/tabbyAPI/wiki/02.-Server-options)
 
 ---
 
@@ -2230,7 +2231,7 @@ harbor ls -a # webui vllm
 # vllm is currently using
 harbor aider model $(harbor vllm model)
 # Or set a specific model
-harbor aider model "microsoft/Phi-3-mini-4k-instruct"
+harbor aider model "microsoft/Phi-3.5-mini-instruct"
 
 # Will use vLLM model
 harbor aider

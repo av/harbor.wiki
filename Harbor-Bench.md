@@ -356,3 +356,27 @@ h bench variants ""
 # Run the bench
 h bench run --name mistral-${NAME}
 ```
+
+#### vLLM Configuration example
+
+```bash
+OPENROUTER_KEY=<your-key>
+TASKS=<path-to-tasks-file>
+NAME=engbench
+
+h vllm model meta-llama/Meta-Llama-3.1-8B-Instruct
+h vllm args --quantization fp8 --max-model-len 2048
+
+h bench model $(h vllm model)
+h bench api $(h url -i vllm)
+h bench variants ""
+
+# The rest of the config is identical to the llama.cpp example
+# h bench judge mistralai/mistral-nemo
+# h bench judge_api https://openrouter.ai/api
+# h bench judge_key $OPENROUTER_KEY
+# h bench tasks $TASKS
+# h config set bench.parallel 4
+
+h bench run --name vllm-${NAME}
+```
