@@ -95,6 +95,9 @@ You can use the LLM-as-a-judge to establish free-form criteria for the tasks:
 
 Please note, that the judge's own performance would be a defining factor in the quality of the evaluation as well.
 
+- [Cheese Bench example](https://gist.github.com/av/db14a1f040f46dfb75e48451f4f14847)
+- [MMLU 256 example](https://gist.github.com/av/331508d153e7a58555aa013c946b930c)
+
 ##### LLMs
 
 Bench runs against with two LLMs that can be configured as following:
