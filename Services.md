@@ -791,6 +791,8 @@ harbor tabbyapi model bartowski/Phi-3.1-mini-4k-instruct-exl2
 ```bash
 # Download with a model specifier
 harbor hf download ChenMnZ/Mistral-Large-Instruct-2407-EfficientQAT-w2g64-GPTQ
+# With a specific revision
+harbor hf download turboderp/Llama-3.1-8B-Instruct-exl2 --revision 6.0bpw
 
 # Grab actual name for the folder
 harbor find ChenMnZ
