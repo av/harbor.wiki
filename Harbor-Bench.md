@@ -26,6 +26,8 @@ harbor bench results
 ```
 
 In the `results` folder, you'll find following files:
+- `report.html` - summary of the results
+- `tasks.html` - report with all the prompts, completions, and evaluations for each task
 - `results.json` - raw results
 - `results.csv` - results in CSV format
 - `runs.json` - run logs with all the LLM outputs
