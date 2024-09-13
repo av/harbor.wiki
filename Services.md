@@ -1272,6 +1272,9 @@ harbor airllm compression 4bit
 
 ### [SGLang](https://github.com/sgl-project/sglang)
 
+> Handle: `sglang`
+> URL: [http://localhost:34091](http://localhost:34091)
+
 <div align="center">
 <img src="https://raw.githubusercontent.com/sgl-project/sglang/main/assets/logo.png" alt="logo" width="400"></img>
 
@@ -1280,7 +1283,6 @@ harbor airllm compression 4bit
 [![license](https://img.shields.io/github/license/sgl-project/sglang.svg)](https://github.com/sgl-project/sglang/tree/main/LICENSE)
 [![issue resolution](https://img.shields.io/github/issues-closed-raw/sgl-project/sglang)](https://github.com/sgl-project/sglang/issues)
 [![open issues](https://img.shields.io/github/issues-raw/sgl-project/sglang)](https://github.com/sgl-project/sglang/issues)
-
 </div>
 
 SGLang is a fast serving framework for large language models and vision language models.
