@@ -2566,6 +2566,15 @@ harbor lmeval args set tokenized_requests False
 harbor lmeval args set tokenizer gpt2
 ```
 
+Harbor connects cache and results folders from your host to the `lmeval`:
+
+```bash
+# Open cache folder in the file manager
+harbor lmeval cache
+# Open results folder in the file manager
+harbor lmeval results
+```
+
 - [Official CLI Interface docs](https://github.com/EleutherAI/lm-evaluation-harness/blob/main/docs/interface.md)
 - [Guide on API model args](https://github.com/EleutherAI/lm-evaluation-harness/blob/main/docs/API_guide.md#templateapi-arguments)
 
