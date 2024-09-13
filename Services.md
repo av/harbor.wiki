@@ -2473,7 +2473,7 @@ harbor config list | grep BENCH
 
 ---
 
-### [lm_eval](https://github.com/EleutherAI/lm-evaluation-harness)
+### [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness)
 
 > Handle: `lmeval`
 > URL: -
