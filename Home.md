@@ -2,7 +2,7 @@ Welcome to the harbor wiki!
 
 ![Diagram outlining Harbor services](./harbor-arch-diag.png)
 
-- [Harbor User Guide](https://github.com/av/harbor/wiki/Harbor-User-Guide)<br/>
+- [Harbor User Guide](https://github.com/av/harbor/wiki/1.-Harbor-User-Guide)<br/>
   High-level overview of working with Harbor
 - [Harbor CLI Reference](https://github.com/av/harbor/wiki/Harbor-CLI-Reference)<br/>
   Read more about Harbor CLI commands and options.
