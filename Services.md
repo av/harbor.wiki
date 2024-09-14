@@ -2,7 +2,7 @@
 
 This section covers services that can provide you with an interface for interacting with the language models.
 
-### [Open WebUI](./Services-Open-WebUI)
+### [Open WebUI](./Frontend:-Open-WebUI)
 
 ---
 
@@ -16,7 +16,7 @@ This section covers services that can provide you with an interface for interact
 [![Matrix][matrix-shield]][matrix-url]
 <br>
 [![][github-release-shield]][github-release-link]
-[![][github-release-date-shield]][github-release-link]
+[![][github-release-date-shgield]][github-release-link]
 [![][github-downloads-shield]][github-downloads-link]
 [![][github-downloads-latest-shield]][github-downloads-link]
 
