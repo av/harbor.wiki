@@ -5,6 +5,7 @@ Welcome to the harbor wiki!
 - [Harbor User Guide](https://github.com/av/harbor/wiki/1.-Harbor-User-Guide)<br/>
   High-level overview of working with Harbor
 - [Harbor Services](https://github.com/av/harbor/wiki/2.-Services)<br/>
+  Catalog of services available in Harbor
 - [Harbor CLI Reference](https://github.com/av/harbor/wiki/3.-Harbor-CLI-Reference)<br/>
   Read more about Harbor CLI commands and options.
   Read about supported services and the ways to configure them.
