@@ -2,7 +2,7 @@
 
 This section covers services that can provide you with an interface for interacting with the language models.
 
-- [Open WebUI](./Services-Open-WebUI)
+### [Open WebUI](./Services-Open-WebUI)
 
 ---
 
