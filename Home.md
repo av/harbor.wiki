@@ -11,8 +11,10 @@ Welcome to the harbor wiki!
   Read about supported services and the ways to configure them.
 - [Compatibility](https://github.com/av/harbor/wiki/4.-Compatibility)<br/>
   Known compatibility issues between the services and models as well as possible workarounds.
-- [Harbor Bench](https://github.com/av/harbor/wiki/5.-Harbor-Bench)<br/>
-  Documentation on built-in LLM benchmarking service.
+- [Harbor Bench](https://github.com/av/harbor/wiki/5.1.-Harbor-Bench)<br/>
+  Documentation for the built-in LLM benchmarking service.
+- [Harbor Boost](https://github.com/av/harbor/wiki/5.2.-Harbor-Boost)<br/>
+  Documentation for the built-in LLM optimiser proxy.
 - [Harbor Compose Setup](https://github.com/av/harbor/wiki/6.-Harbor-Compose-Setup)<br/>
   Read about the way Harbor uses Docker Compose to manage services.
 - [Adding A New Service](https://github.com/av/harbor/wiki/7.-Adding-A-New-Service)<br/>
