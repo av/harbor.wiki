@@ -4,6 +4,8 @@ Welcome to the harbor wiki!
 
 - [Harbor User Guide](https://github.com/av/harbor/wiki/1.-Harbor-User-Guide)<br/>
   High-level overview of working with Harbor
+- [Harbor App](https://github.com/av/harbor/wiki/1.1-Harbor-App)<br/>
+  Overview and manual for the Harbor companion application
 - [Harbor Services](https://github.com/av/harbor/wiki/2.-Services)<br/>
   Catalog of services available in Harbor
 - [Harbor CLI Reference](https://github.com/av/harbor/wiki/3.-Harbor-CLI-Reference)<br/>
