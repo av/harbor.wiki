@@ -2,6 +2,8 @@ Welcome to the harbor wiki!
 
 ![Diagram outlining Harbor services](./harbor-arch-diag.png)
 
+- [Installing Harbor](https://github.com/av/harbor/wiki/1.0.-Installing-Harbor)<br/>
+  Guides to install Harbor CLI and App
 - [Harbor User Guide](https://github.com/av/harbor/wiki/1.-Harbor-User-Guide)<br/>
   High-level overview of working with Harbor
 - [Harbor App](https://github.com/av/harbor/wiki/1.1-Harbor-App)<br/>
